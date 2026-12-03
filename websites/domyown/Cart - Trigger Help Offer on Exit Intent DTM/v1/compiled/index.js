@@ -5,7 +5,7 @@
         site_url: "https://www.domyown.com",
         test_name: "Cart - Trigger Help Offer on Exit Intent [DTM]",
         page_initials: "AB-CART-TRIGGER-HELP",
-        test_variation: 1,
+        test_variation: 1 /* 0, 1 */,
         test_version: 0.0001,
     };
 
@@ -40,6 +40,27 @@
         return document.querySelector(s);
     }
 
+    // Replace each id with the goal ID from Convert
+    const GOALS = {
+        toastImpression: { name: "Help Offer Toast Impression", id: "100164166" },
+        toastClick: { name: "Help Offer Toast Click", id: "100164167" },
+        toastDismiss: { name: "Help Offer Toast Dismiss", id: "100164168" },
+        scrollExit: { name: "Scroll Exit Intent (mobile)", id: "100164169" },
+        cursorExit: { name: "Cursor Exit Intent (desktop)", id: "100164170" },
+    };
+
+    let TOAST_CLOSED = 0;
+
+    function triggerGoal(name, id) {
+        console.log("triggerring goal", name, id);
+        window._conv_q = window._conv_q || [];
+        _conv_q.push(["triggerConversion", id]);
+    }
+
+    function track(goal) {
+        triggerGoal(goal.name, goal.id);
+    }
+
     async function waitForElementAsync(predicate, timeout = 20000, frequency = 150) {
         const startTime = Date.now();
         return new Promise((resolve, reject) => {
@@ -56,8 +77,6 @@
             }, frequency);
         });
     }
-
-    let TOAST_CLOSED = 0;
 
     function isCartEmpty() {
         return /your (shopping )?cart is (currently )?empty/i.test(document.body.innerText);
@@ -108,11 +127,14 @@
             `,
         );
 
-        q("button.ab-help-toast__cta").addEventListener("click", () => {
-            openChat();
+        q("button.ab-help-toast__close").addEventListener("click", () => {
+            track(GOALS["toastDismiss"]);
             toggleToastView("hide");
         });
-        q("button.ab-help-toast__close").addEventListener("click", () => {
+
+        q("button.ab-help-toast__cta").addEventListener("click", () => {
+            track(GOALS["toastClick"]);
+            openChat();
             toggleToastView("hide");
         });
     }
@@ -130,9 +152,18 @@
 
     /* ---------- 2. exit intent (log only) ---------- */
     function onExitIntent(type, detail) {
-        console.log("TOAST_CLOSED", TOAST_CLOSED);
-        if (TOAST_CLOSED === 0 && !isCartEmpty()) toggleToastView("show");
-        console.log(`[${page_initials}] EXIT INTENT detected → ${type}`, detail || "");
+        if (TOAST_CLOSED === 0 && !isCartEmpty()) {
+            track(GOALS["toastImpression"]);
+            toggleToastView("show");
+        }
+
+        if (type === "cursor-exit-top") {
+            track(GOALS["cursorExit"]);
+        }
+
+        if (type === "fast-scroll-up") {
+            track(GOALS["scrollExit"]);
+        }
     }
 
     function initExitIntent() {
@@ -171,7 +202,7 @@
 
                     if (!cooling && distance >= MIN_DISTANCE && speed >= MIN_SPEED) {
                         cooling = true;
-                        onExitIntent("fast-scroll-up", { distance, speed: +speed.toFixed(2) });
+                        onExitIntent("fast-scroll-up", { speed: +speed.toFixed(2) });
                         setTimeout(() => (cooling = false), 3000);
                     }
                 },
@@ -183,7 +214,10 @@
 
     /* ---------- init ---------- */
     function init() {
+        if (window[page_initials] === true) return;
         q("body").classList.add(page_initials, `${page_initials}--v${test_variation}`, `${page_initials}--version:${test_version}`);
+        window[page_initials] = true;
+
         console.table(TEST_CONFIG);
         createLayout();
         initExitIntent();
