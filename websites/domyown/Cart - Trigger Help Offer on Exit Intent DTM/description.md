@@ -3,8 +3,8 @@ Figma: https://www.figma.com/design/rjarBzPTOU1O5vS6HSbkiY/DoMyOwn?node-id=4303-
 
 Test container: https://app.convert.com/accounts/10019048/projects/10019379/experiences/100150723/summary
 
-Control: https://domyown.com/?_conv_eforce=100150723.1001241181&utm_campaign=qa5
-V1: https://domyown.com/?_conv_eforce=100150723.1001241183&utm_campaign=qa5
+Control: https://www.domyown.com/cart?_conv_eforce=100150723.1001241181&utm_campaign=qa5
+V1: https://www.domyown.com/cart?_conv_eforce=100150723.1001241183&utm_campaign=qa5
 
 
 GOALS:
