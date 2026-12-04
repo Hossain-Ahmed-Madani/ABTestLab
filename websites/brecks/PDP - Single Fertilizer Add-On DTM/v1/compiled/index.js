@@ -2,7 +2,7 @@
     const TEST_CONFIG = {
         page_initials: "AB-SINGLE-FERTILIZER",
         test_variation: 1,
-        test_version: 0.0003,
+        test_version: 0.0004,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
@@ -165,7 +165,7 @@
         q(".product__price-block.product__block.product__block--medium, .product__controls-group.product__variants-wrapper.product__block.product__block--medium").insertAdjacentHTML(
             "afterend",
             /* HTML */ `
-                <div class="ab-single-fertilizer">
+                <div id="abSingleFertilizer" class="ab-single-fertilizer">
                     <div class="ab-single-fertilizer__top">
                         <label for="ab_fertilizer" class="ab-single-fertilizer__label">
                             <input type="checkbox" id="ab_fertilizer" value="${productCategory}" class="ab-single-fertilizer__input" />
@@ -225,7 +225,7 @@
                 "beforeend",
                 /* HTML */ `
                     <div class="ab-sticky-fertilizer">
-                        <span class="ab-sticky-fertilizer-plus">+</span> <a class="ab-sticky-fertilizer-link" href="${productUrl}">${plantFood} ($${productPrice})</a>
+                        <span class="ab-sticky-fertilizer-plus">+</span> <a class="ab-sticky-fertilizer-link" href="#abSingleFertilizer">${plantFood} ($${productPrice})</a>
                     </div>
                 `,
             );
