@@ -2,7 +2,7 @@
   const TEST_CONFIG = {
     page_initials: "AB-SINGLE-FERTILIZER",
     test_variation: 1,
-    test_version: 0.0003,
+    test_version: 0.0005,
   };
 
   const { page_initials, test_variation, test_version } = TEST_CONFIG;
@@ -199,7 +199,7 @@
     ).insertAdjacentHTML(
       "afterend",
       /* HTML */ `
-        <div class="ab-single-fertilizer">
+        <div id="abSingleFertilizer" class="ab-single-fertilizer">
           <div class="ab-single-fertilizer__top">
             <label for="ab_fertilizer" class="ab-single-fertilizer__label">
               <input
@@ -293,7 +293,7 @@
         /* HTML */ `
           <div class="ab-sticky-fertilizer">
             <span class="ab-sticky-fertilizer-plus">+</span>
-            <a class="ab-sticky-fertilizer-link" href="${productUrl}"
+            <a class="ab-sticky-fertilizer-link" href="#abSingleFertilizer"
               >${plantFood} ($${productPrice})</a
             >
           </div>

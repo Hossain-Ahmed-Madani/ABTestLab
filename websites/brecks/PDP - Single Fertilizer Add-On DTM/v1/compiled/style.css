@@ -9,6 +9,7 @@
   margin-bottom: 12px;
 }
 .AB-SINGLE-FERTILIZER .ab-single-fertilizer {
+  scroll-margin-top: 140px; /* Adjust to your header height */
   border: 1px solid #dbdbdb;
   background-color: #f3f3f3;
   padding: 12px;
@@ -201,6 +202,9 @@
   text-decoration: underline;
 }
 @media screen and (min-width: 991px) {
+  .AB-SINGLE-FERTILIZER .ab-single-fertilizer {
+    scroll-margin-top: 50px;
+  }
   .AB-SINGLE-FERTILIZER .product__block.product__block--medium:has(.rte) {
     margin-bottom: 12px;
   }
