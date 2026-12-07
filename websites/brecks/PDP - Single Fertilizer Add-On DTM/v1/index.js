@@ -6,7 +6,7 @@
         test_name: "PDP - Single Fertilizer Add-On [DTM]",
         page_initials: "AB-SINGLE-FERTILIZER",
         test_variation: 1,
-        test_version: 0.0005,
+        test_version: 0.0006,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
@@ -133,6 +133,25 @@
         }
     }
 
+    let IS_CHECKED = false;
+    let IS_BUSY = false;
+
+    // const storageKey = () => `AB_FERT_CHECKED_${window.location.pathname}`;
+    const storageKey = () => `AB_FERT_CHECKED`;
+
+    function getChecked() {
+        try {
+            return sessionStorage.getItem(storageKey()) === "1";
+        } catch (e) {
+            return false;
+        }
+    }
+    function setChecked(val) {
+        try {
+            sessionStorage.setItem(storageKey(), val ? "1" : "0");
+        } catch (e) {}
+    }
+
     function getFertilizerInfo() {
         const pathname = window.location.pathname;
         if (pathname.includes("iris")) {
@@ -177,9 +196,6 @@
         return await response.json();
     }
 
-    let IS_CHECKED = false;
-    let IS_BUSY = false;
-
     function createLayout() {
         const { productCategory, plantFood, productPrice, bulletPoint2, bulletPoint3, productUrl, imageUrl } = getFertilizerInfo();
         const exactCategory = productCategory !== "all" ? productCategory : q(".breadcrumbs__list > .breadcrumbs__item:nth-child(3) .breadcrumbs__link").textContent.toLowerCase();
@@ -214,8 +230,12 @@
             `,
         );
 
-        q("#ab_fertilizer").checked = STORAGE_IS_CHECKED && !STORAGE_IS_ADDED;
-        IS_CHECKED = STORAGE_IS_CHECKED && !STORAGE_IS_ADDED;
+        // q("#ab_fertilizer").checked = STORAGE_IS_CHECKED && !STORAGE_IS_ADDED;
+        // IS_CHECKED = STORAGE_IS_CHECKED && !STORAGE_IS_ADDED;
+
+        const saved = getChecked();
+        q("#ab_fertilizer").checked = saved;
+        IS_CHECKED = saved;
     }
 
     function updateAddToCartButtonLayout() {
@@ -245,7 +265,7 @@
                 "afterend",
                 `<span class="ab-short-info">Adds both items to your cart. Uncheck the box above to add only your ${exactCategory.toLowerCase()}.</span> `,
             );
-            
+
             q(".sticky-atc-bar__price").insertAdjacentHTML(
                 "beforeend",
                 /* HTML */ `
@@ -260,7 +280,7 @@
     function handleFertilizerCheck() {
         q("#ab_fertilizer").addEventListener("change", (e) => {
             IS_CHECKED = e.target.checked;
-            setSessionStorageValue("AB_IS_CHECKED", IS_CHECKED);
+            setChecked(IS_CHECKED);
             updateAddToCartButtonLayout();
         });
     }
@@ -292,19 +312,17 @@
                     try {
                         const { variantId, productId } = getFertilizerInfo();
                         await addToCart(variantId, productId, 1, "product"); // your working function (A/B product)
+                        added = true;
                     } catch (err) {
-                        // 
+                        //
                     } finally {
-                        q("#ab_fertilizer").checked = false;
-                        q("#ab_fertilizer").dispatchEvent(new Event("change", { bubbles: true, cancelable: true }));
-                        IS_CHECKED = false;
+                        if (added) {
+                            q("#ab_fertilizer").checked = false;
+                            q("#ab_fertilizer").dispatchEvent(new Event("change", { bubbles: true }));
+                            // conversion trigger here
+                        }
                         IS_BUSY = false;
-                        setSessionStorageValue("AB_IS_ADDED", true);
-                        // GOAL ->  Fertilizer Add-ons | Adds fertilizer product | js
-                        window._conv_q = window._conv_q || [];
-                        _conv_q.push(["triggerConversion", "1004129715"]);
-
-                        btn.click(); // theme adds the main product and refreshes the side cart
+                        btn.click();
                     }
                 },
                 true,
@@ -328,6 +346,14 @@
         handleProductQuantity();
         handleProductVariantSwitch();
         handleAddToCartWithFertilizer();
+
+        window.addEventListener("pageshow", (e) => {
+            if (!e.persisted) return;
+            const saved = getChecked();
+            q("#ab_fertilizer").checked = saved;
+            IS_CHECKED = saved;
+            updateAddToCartButtonLayout();
+        });
     }
 
     function checkForItems() {
@@ -347,5 +373,3 @@
         return false;
     }
 })();
-
-
