@@ -1,0 +1,13 @@
+{
+  "id": "1796736054132_6519_PLP___Show_Per_Unit_Pricing_DTM",
+  "name": "PLP - Show Per-Unit Pricing DTM",
+  "type": "A/B",
+  "website": "dutchbulbs",
+  "variations": [
+    "control",
+    "v1"
+  ],
+  "createdAt": "2026-12-08T13:20:54.132Z",
+  "createdAtReadable": "12/8/2026, 7:20:54 PM",
+  "lastUpdated": "2026-12-08T13:20:54.229Z"
+}
