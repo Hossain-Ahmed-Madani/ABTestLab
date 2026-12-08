@@ -75,7 +75,6 @@
             font-size: 18px;
             line-height: 32px;
             letter-spacing: 0px;
-            cursor: auto;
         }
 
         // 32px tap target, pulled outward so the icon lines up with the design
@@ -156,7 +155,6 @@
             font-size: 12px;
             line-height: 16px;
             letter-spacing: 0px;
-            cursor: auto;
         }
 
         &__phone,
@@ -175,16 +173,6 @@
             outline: 2px solid $blue;
             outline-offset: 2px;
         }
-    }
-
-    // Screen reader only
-    .ab-help-toast-announcer {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
     }
 
     // Desktop only (same query as the JS). Stops after ~5s so it isn't intrusive.

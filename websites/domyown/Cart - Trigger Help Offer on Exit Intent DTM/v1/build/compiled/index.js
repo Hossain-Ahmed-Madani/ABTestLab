@@ -61,26 +61,35 @@
 
   // Replace each id with the goal ID from Convert
   const GOALS = {
-    toastImpression: {
-      name: "Help Offer Toast Impression",
-      id: "GOAL_ID_IMPRESSION",
-    },
-    toastClick: { name: "Help Offer Toast Click", id: "GOAL_ID_CLICK" },
-    toastDismiss: { name: "Help Offer Toast Dismiss", id: "GOAL_ID_DISMISS" },
-    scrollExit: {
-      name: "Scroll Exit Intent (mobile)",
-      id: "GOAL_ID_SCROLL_EXIT",
-    },
-    cursorExit: {
-      name: "Cursor Exit Intent (desktop)",
-      id: "GOAL_ID_CURSOR_EXIT",
-    },
+    toastImpression: { name: "Help Offer Toast Impression", id: "100164166" },
+    toastClick: { name: "Help Offer Toast Click", id: "100164167" },
+    toastDismiss: { name: "Help Offer Toast Dismiss", id: "100164168" },
+    scrollExit: { name: "Scroll Exit Intent (mobile)", id: "100164169" },
+    cursorExit: { name: "Cursor Exit Intent (desktop)", id: "100164170" },
   };
 
-  let TOAST_CLOSED = 0;
+  const CLOSED_KEY = `${page_initials}:closed`;
+
+  function isToastClosed() {
+    try {
+      return sessionStorage.getItem(CLOSED_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function rememberToastClosed() {
+    try {
+      sessionStorage.setItem(CLOSED_KEY, "1");
+    } catch (e) {
+      console.warn(`[${page_initials}] sessionStorage unavailable`, e);
+    }
+  }
 
   function triggerGoal(name, id) {
-    console.log("triggerring goal", name, id);
+    console.log("TRIGGERING GOAL", name, id);
+    window._conv_q = window._conv_q || [];
+    _conv_q.push(["triggerConversion", id]);
   }
 
   function track(goal) {
@@ -112,10 +121,8 @@
     });
   }
 
-  function isCartEmpty() {
-    return /your (shopping )?cart is (currently )?empty/i.test(
-      document.body.innerText,
-    );
+  function hasCartItem() {
+    return !!q("#mobile .cart-product-info, #desktop #cart-table");
   }
 
   /* ---------- 1. chat button ---------- */
@@ -149,7 +156,12 @@
     q("body").insertAdjacentHTML(
       "afterbegin",
       /* HTML */ `
-        <div class="ab-help-toast">
+        <div
+          class="ab-help-toast"
+          role="dialog"
+          aria-labelledby="ab-help-toast-title"
+          aria-describedby="ab-help-toast-text"
+        >
           <div class="ab-help-toast__header">
             <h2 class="ab-help-toast__title" id="ab-help-toast-title">
               Need help choosing?
@@ -177,16 +189,25 @@
       `,
     );
 
-    q("button.ab-help-toast__close").addEventListener("click", () => {
-      track(GOALS["toastDismiss"]);
+    // Close button dismisses; a click anywhere else on the toast (except the phone link) opens chat
+    q(".ab-help-toast").addEventListener("click", (e) => {
+      if (e.target.closest(".ab-help-toast__phone")) return;
+
+      if (e.target.closest(".ab-help-toast__close")) {
+        track(GOALS["toastDismiss"]);
+      } else {
+        track(GOALS["toastClick"]);
+        openChat();
+      }
       toggleToastView("hide");
     });
 
-    q("button.ab-help-toast__cta").addEventListener("click", () => {
-      track(GOALS["toastClick"]);
-      openChat();
-      toggleToastView("hide");
-    });
+    // Chat opened by any other route (launcher, footer link): the toast is no longer needed
+    waitForElementAsync(() => typeof window.zE === "function")
+      .then(() =>
+        window.zE("messenger:on", "open", () => toggleToastView("hide")),
+      )
+      .catch((error) => console.warn(error));
   }
 
   function toggleToastView(action /* show, hide */) {
@@ -196,48 +217,38 @@
       body.classList.add(`${page_initials}--show-toast`);
     } else if (action === "hide") {
       body.classList.remove(`${page_initials}--show-toast`);
-      TOAST_CLOSED = 1;
+      rememberToastClosed();
     }
   }
 
-  /* ---------- 2. exit intent (log only) ---------- */
-  function onExitIntent(type, detail) {
-    if (TOAST_CLOSED === 0 && !isCartEmpty()) {
-      track(GOALS["toastImpression"]);
-      toggleToastView("show");
-    }
-
-    if (type === "cursor-exit-top") {
-      track(GOALS["cursorExit"]);
-    }
-
-    if (type === "fast-scroll-up") {
-      track(GOALS["scrollExit"]);
-    }
-  }
-
+  /* ---------- 2. exit intent ---------- */
   function initExitIntent() {
     const canHover = window.matchMedia(
       "(hover: hover) and (pointer: fine)",
     ).matches;
+    let fired = false;
+
+    // Same conditions for Original and Variation, so both groups are comparable
+    function onExitIntent() {
+      if (fired || !hasCartItem() || isToastClosed()) return;
+      fired = true; // once per page view
+
+      track(canHover ? GOALS["cursorExit"] : GOALS["scrollExit"]);
+      toggleToastView("show");
+      track(GOALS["toastImpression"]); // Original: conditions met. Variation: toast shown.
+    }
 
     if (canHover) {
       // Desktop: cursor leaves the viewport through the top edge (toward tabs / address bar)
-      let fired = false;
       document.documentElement.addEventListener("mouseout", (e) => {
-        if (!e.relatedTarget && e.clientY <= 0 && !fired) {
-          fired = true;
-          onExitIntent("cursor-exit-top", { clientY: e.clientY });
-          setTimeout(() => (fired = false), 3000); // short cooldown to avoid log spam
-        }
+        if (!e.relatedTarget && e.clientY <= 0) onExitIntent();
       });
     } else {
       // Mobile: fast scroll-up
       const MIN_SPEED = 1; // px per ms, tune later
-      const MIN_DISTANCE = 300; // px travelled upward within the window
+      const MIN_DISTANCE = 100; // px travelled upward within the window
       const WINDOW_MS = 150;
       let samples = [{ y: window.scrollY, t: Date.now() }];
-      let cooling = false;
 
       window.addEventListener(
         "scroll",
@@ -249,14 +260,9 @@
 
           const first = samples[0];
           const distance = first.y - y; // positive = scrolled up
-          const elapsed = Math.max(now - first.t, 1);
-          const speed = distance / elapsed;
+          const speed = distance / Math.max(now - first.t, 1);
 
-          if (!cooling && distance >= MIN_DISTANCE && speed >= MIN_SPEED) {
-            cooling = true;
-            onExitIntent("fast-scroll-up", { speed: +speed.toFixed(2) });
-            setTimeout(() => (cooling = false), 3000);
-          }
+          if (distance >= MIN_DISTANCE && speed >= MIN_SPEED) onExitIntent();
         },
         { passive: true },
       );
@@ -277,7 +283,6 @@
     window[page_initials] = true;
 
     console.table(TEST_CONFIG);
-
     createLayout();
     initExitIntent();
   }
