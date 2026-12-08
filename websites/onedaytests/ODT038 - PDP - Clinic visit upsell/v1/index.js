@@ -5,8 +5,8 @@
         site_url: "https://onedaytests.com",
         test_name: "ODT038 - PDP: Clinic visit upsell: recommended upgrade and preselection (Ultimate Performance)",
         page_initials: "AB-ODT038",
-        test_variation: 0 /* 0, 1, 2 */,
-        test_version: 0.0004,
+        test_variation: 1 /* 0, 1, 2 */,
+        test_version: 0.0005,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
@@ -14,16 +14,15 @@
     const GOALS = {
         clinicVisitBasket: {
             name: "ODT038: Add To Basket (Clinic Visit)",
-            id: "111111",
+            id: "100164329",
         },
         homeKitBasket: {
             name: "ODT038: Add To Basket (Home kit)",
-            id: "22222",
+            id: "100164330",
         },
     };
 
     function triggerGoal({ name, id }) {
-        console.log("CONVERT GOAL:", name, id);
         window._conv_q = window._conv_q || [];
         _conv_q.push(["triggerConversion", id]);
     }
