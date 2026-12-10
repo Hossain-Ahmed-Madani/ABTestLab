@@ -5,9 +5,10 @@
   "website": "trigema",
   "variations": [
     "control",
-    "v1"
+    "v1",
+    "v2"
   ],
   "createdAt": "2026-08-25T10:20:48.262Z",
   "createdAtReadable": "8/25/2026, 4:20:48 PM",
-  "lastUpdated": "2026-08-25T10:20:48.341Z"
+  "lastUpdated": "2026-12-10T07:45:56.266Z"
 }
