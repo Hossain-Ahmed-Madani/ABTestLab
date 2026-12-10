@@ -13,8 +13,8 @@
 
     const ICONS = {
         ruler: `<svg class="ab-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.56 2.44a1.5 1.5 0 0 1 2.12 0l.88.88a1.5 1.5 0 0 1 0 2.12L5.44 15.56a1.5 1.5 0 0 1-2.12 0l-.88-.88a1.5 1.5 0 0 1 0-2.12L12.56 2.44Z" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 4.5 12 6M8.25 6.75 9.75 8.25M6 9l1.5 1.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>`,
-        bag: `<svg class="ab-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 6.5h10l1 10.5H4L5 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.25 6.5V5a2.75 2.75 0 1 1 5.5 0v1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
-        pen: `<svg class="ab-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.75 2.625a1.591 1.591 0 1 1 2.25 2.25L5.625 14.25 2.25 15.375l1.125-3.375L12.75 2.625Z" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        bag: `<svg class="ab-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.66669L2.5 5.00002V16.6667C2.5 17.1087 2.67559 17.5326 2.98816 17.8452C3.30072 18.1578 3.72464 18.3334 4.16667 18.3334H15.8333C16.2754 18.3334 16.6993 18.1578 17.0118 17.8452C17.3244 17.5326 17.5 17.1087 17.5 16.6667V5.00002L15 1.66669H5Z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M2.5 5H17.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M13.3337 8.33331C13.3337 9.21737 12.9825 10.0652 12.3573 10.6903C11.7322 11.3155 10.8844 11.6666 10.0003 11.6666C9.11627 11.6666 8.26842 11.3155 7.6433 10.6903C7.01818 10.0652 6.66699 9.21737 6.66699 8.33331" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>`,
+        pen: `<svg class="ab-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 15H15.75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#1B509F"/><path d="M12.375 2.62499C12.6734 2.32662 13.078 2.159 13.5 2.159C13.7089 2.159 13.9158 2.20015 14.1088 2.2801C14.3019 2.36006 14.4773 2.47725 14.625 2.62499C14.7727 2.77272 14.8899 2.94811 14.9699 3.14114C15.0498 3.33417 15.091 3.54105 15.091 3.74999C15.091 3.95892 15.0498 4.1658 14.9699 4.35883C14.8899 4.55186 14.7727 4.72725 14.625 4.87499L5.25 14.25L2.25 15L3 12L12.375 2.62499Z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#1B509F"/></svg>`,
         truck: `<svg class="ab-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6.5h11v10H3v-10ZM14 9.5h4.2l2.8 3.2V16.5h-7v-7Z" stroke="#262228" stroke-width="1.5" stroke-linejoin="round"/><circle cx="7.25" cy="17.25" r="1.75" fill="#fff" stroke="#262228" stroke-width="1.5"/><circle cx="17.25" cy="17.25" r="1.75" fill="#fff" stroke="#262228" stroke-width="1.5"/></svg>`,
         retoure: `<svg class="ab-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 10.5A7.5 7.5 0 0 1 18.2 7M19.5 13.5A7.5 7.5 0 0 1 5.8 17" stroke="#262228" stroke-width="1.5" stroke-linecap="round"/><path d="M15.5 7.25h3.25V4M8.5 16.75H5.25V20" stroke="#262228" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
         pin: `<svg class="ab-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5s6-5.2 6-10.2a6 6 0 1 0-12 0c0 5 6 10.2 6 10.2Z" stroke="#262228" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10.25" r="2.25" stroke="#262228" stroke-width="1.5"/></svg>`,
@@ -22,6 +22,15 @@
         plus: `<svg class="ab-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="#7D7A7E" stroke-width="1.5" stroke-linecap="round"/></svg>`,
         chevronRight: `<svg class="ab-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m6.75 4.5 4.5 4.5-4.5 4.5" stroke="#262228" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
         heart: `<svg class="product-name__wishlist-icon" width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.2165 12.7167C20.8306 11.135 22.4665 9.23915 22.4665 6.75832C22.4665 5.17807 21.8387 3.66255 20.7213 2.54514C19.6039 1.42774 18.0884 0.799988 16.5081 0.799988C14.6015 0.799988 13.2581 1.34165 11.6331 2.96665C10.0081 1.34165 8.6648 0.799988 6.75814 0.799988C5.17789 0.799988 3.66236 1.42774 2.54496 2.54514C1.42756 3.66255 0.799805 5.17807 0.799805 6.75832C0.799805 9.24999 2.4248 11.1458 4.0498 12.7167L11.6331 20.3L19.2165 12.7167Z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#262228"/></svg>`,
+        deliveryTruck: `<svg class="ab-t007-delivery__icon" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_306_3)"><path d="M14.6665 2.75H0.916504V14.6667H14.6665V2.75Z" stroke="#1B509F" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.6665 7.33325H18.3332L21.0832 10.0833V14.6666H14.6665V7.33325Z" stroke="#1B509F" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.04167 19.2501C6.30732 19.2501 7.33333 18.2241 7.33333 16.9584C7.33333 15.6928 6.30732 14.6667 5.04167 14.6667C3.77601 14.6667 2.75 15.6928 2.75 16.9584C2.75 18.2241 3.77601 19.2501 5.04167 19.2501Z" stroke="#1B509F" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.9582 19.2501C18.2238 19.2501 19.2498 18.2241 19.2498 16.9584C19.2498 15.6928 18.2238 14.6667 16.9582 14.6667C15.6925 14.6667 14.6665 15.6928 14.6665 16.9584C14.6665 18.2241 15.6925 19.2501 16.9582 19.2501Z" stroke="#1B509F" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g><defs><clipPath id="clip0_306_3"><rect width="22" height="22" fill="white"/></clipPath></defs></svg>`,
+    };
+
+    const DELIVERY_CONFIG = {
+        minDays: 2,
+        maxDays: 4,
+        timeZone: "Europe/Berlin",
+        weekdays: ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."],
+        notAvailable: /nicht|not/i,
     };
 
     async function waitForElementAsync(predicate, timeout = 20000, frequency = 150) {
@@ -69,15 +78,21 @@
     }
 
     function calculateAverageRating() {
-        const ratingItems = qq(".rating-bars-item");
+        const ratingItems = qq(".product-detail-buy-box .rating-bars-item");
+
         if (ratingItems.length === 0) return null;
 
         let totalRating = 0;
         let totalReviews = 0;
 
         ratingItems.forEach((item) => {
-            const rating = Number(item.querySelector(".rating-bars-star-number")?.dataset.commentFilter);
-            const reviews = Number(item.querySelector("strong")?.textContent.trim());
+            const rating = Number(
+                item.querySelector(".rating-bars-star-number")?.dataset.commentFilter
+            );
+
+            const reviews = Number(
+                item.querySelector("strong")?.textContent.trim()
+            );
 
             if (!Number.isNaN(rating) && !Number.isNaN(reviews)) {
                 totalRating += rating * reviews;
@@ -85,16 +100,11 @@
             }
         });
 
-        if (!totalReviews) return null;
-        const averageRating = totalRating / totalReviews;
-        return averageRating.toFixed(1).replace(".", ",");
-    }
+        const averageRating = totalReviews ? totalRating / totalReviews : 0;
 
-    function formatReviewCount(text) {
-        const match = text.match(/(\d+)\s*(Bewertung\w*)/i);
-        if (!match) return text.trim();
-        const num = Number(match[1]).toLocaleString("de-DE");
-        return `${num} ${match[2]}`;
+        return Number.isInteger(averageRating)
+            ? averageRating
+            : averageRating.toFixed(1);
     }
 
     function updateProductHeader(buyBox) {
@@ -130,22 +140,35 @@
             titleRow.appendChild(heartForm);
         }
 
-        const ratingGroup = q(".product-name__group--items-center", productName);
-        if (ratingGroup) {
-            const paragraphs = qq(":scope > p", ratingGroup);
+        const applyReviewFormatting = () => {
+            const reviewSection = q(".product-name__group.product-name__group--items-center", productName);
+            if (!reviewSection) return;
 
-            paragraphs.forEach((p) => {
-                const txt = p.textContent.trim();
-                if (/Bewertung/i.test(txt)) {
-                    p.classList.add("ab-review-count");
-                    p.textContent = formatReviewCount(txt);
-                } else if (/^\d+([.,]\d+)?$/.test(txt)) {
-                    p.classList.add("ab-review-score");
+            qq("p.p--small--medium", reviewSection)?.forEach((item) => {
+                const txt = item.textContent.trim();
+
+                if (item.classList.contains("ab-review-value") || (+txt >= 0 && +txt <= 5)) {
+                    if (!item.dataset.abRawRating) {
+                        item.dataset.abRawRating = txt;
+                    }
+                    item.classList.add("ab-review-value");
+                    const newTxt = item.dataset.abRawRating.replace(/\./g, ",");
                     const averageRating = calculateAverageRating();
-                    const score = averageRating || txt.replace(".", ",");
-                    p.textContent = `${score} / 5`;
+                    item.innerText = (averageRating ? averageRating : newTxt) + " / 5";
+                }
+
+                if (!item.classList.contains("ab-review-total") && txt.includes("Bewertungen")) {
+                    item.classList.add("ab-review-total");
+                    item.innerText = txt;
                 }
             });
+        };
+
+        applyReviewFormatting();
+        if (!q(".product-detail-buy-box .rating-bars-item")) {
+            waitForElementAsync(() => !!q(".product-detail-buy-box .rating-bars-item"), 5000)
+                .then(applyReviewFormatting)
+                .catch(() => {});
         }
 
         return articleNumber;
@@ -169,6 +192,45 @@
         }
     }
 
+    function syncColorSwatchesState(selector, isDesktop) {
+        const swatches = qq("a.product-color", selector);
+        const existingBtn = q(".ab-more-colors-btn", selector);
+
+        if (!isDesktop) {
+            swatches.forEach((swatch) => swatch.classList.remove("ab-color-collapsed"));
+            selector.classList.remove("ab-colors-expanded");
+            existingBtn?.remove();
+            return;
+        }
+
+        const MAX_VISIBLE = 9;
+        if (swatches.length <= MAX_VISIBLE || existingBtn) return;
+
+        const activeIndex = swatches.findIndex((el) => el.classList.contains("product-color--active"));
+        const visibleLimit = activeIndex >= MAX_VISIBLE ? MAX_VISIBLE - 1 : MAX_VISIBLE;
+        let hiddenCount = 0;
+
+        swatches.forEach((swatch, idx) => {
+            const isActive = idx === activeIndex;
+            if (idx >= visibleLimit && !isActive) {
+                swatch.classList.add("ab-color-collapsed");
+                hiddenCount += 1;
+            }
+        });
+
+        if (hiddenCount > 0) {
+            const moreBtn = document.createElement("button");
+            moreBtn.type = "button";
+            moreBtn.className = "ab-more-colors-btn";
+            moreBtn.textContent = `+${hiddenCount} Farben`;
+            moreBtn.addEventListener("click", () => {
+                const isExpanded = selector.classList.toggle("ab-colors-expanded");
+                moreBtn.textContent = isExpanded ? "Weniger Farben" : `+${hiddenCount} Farben`;
+            });
+            selector.appendChild(moreBtn);
+        }
+    }
+
     function updateColorSwatches(buyBox) {
         const colorInfo = q(".product-variant__info--color", buyBox);
         if (colorInfo) {
@@ -189,34 +251,11 @@
         if (!selector || selector.dataset.abEnhanced === "true") return;
         selector.dataset.abEnhanced = "true";
 
-        const swatches = qq("a.product-color", selector);
-        const MAX_VISIBLE = 9;
-        const activeIndex = swatches.findIndex((el) => el.classList.contains("product-color--active"));
-
-        if (swatches.length > MAX_VISIBLE) {
-            const visibleLimit = activeIndex >= MAX_VISIBLE ? MAX_VISIBLE - 1 : MAX_VISIBLE;
-            let hiddenCount = 0;
-
-            swatches.forEach((swatch, idx) => {
-                const isActive = idx === activeIndex;
-                if (idx >= visibleLimit && !isActive) {
-                    swatch.classList.add("ab-color-collapsed");
-                    hiddenCount += 1;
-                }
-            });
-
-            if (hiddenCount > 0) {
-                const moreBtn = document.createElement("button");
-                moreBtn.type = "button";
-                moreBtn.className = "ab-more-colors-btn";
-                moreBtn.textContent = `+${hiddenCount} Farben`;
-                moreBtn.addEventListener("click", () => {
-                    const isExpanded = selector.classList.toggle("ab-colors-expanded");
-                    moreBtn.textContent = isExpanded ? "Weniger Farben" : `+${hiddenCount} Farben`;
-                });
-                selector.appendChild(moreBtn);
-            }
-        }
+        const desktopMq = window.matchMedia("(min-width: 760px)");
+        syncColorSwatchesState(selector, desktopMq.matches);
+        desktopMq.addEventListener("change", (event) => {
+            syncColorSwatchesState(selector, event.matches);
+        });
     }
 
     function updateSizeSelector(buyBox) {
@@ -247,6 +286,74 @@
         }
     }
 
+    function getDeliveryToday() {
+        try {
+            return new Date(new Date().toLocaleString("en-US", { timeZone: DELIVERY_CONFIG.timeZone }));
+        } catch (e) {
+            return new Date();
+        }
+    }
+
+    function addBusinessDays(start, days) {
+        const date = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+        let added = 0;
+
+        while (added < days) {
+            date.setDate(date.getDate() + 1);
+            const day = date.getDay();
+            if (day !== 0 && day !== 6) added++;
+        }
+
+        return date;
+    }
+
+    function formatDeliveryDate(date) {
+        const dd = String(date.getDate()).padStart(2, "0");
+        const mm = String(date.getMonth() + 1).padStart(2, "0");
+        return `${DELIVERY_CONFIG.weekdays[date.getDay()]}, ${dd}.${mm}.`;
+    }
+
+    function getDeliveryText() {
+        const today = getDeliveryToday();
+        const from = addBusinessDays(today, DELIVERY_CONFIG.minDays);
+        const to = addBusinessDays(today, DELIVERY_CONFIG.maxDays);
+        return `${formatDeliveryDate(from)} – ${formatDeliveryDate(to)}`;
+    }
+
+    function isAvailableNow(buyBox) {
+        const icon = q(".delivery-times .available-icon", buyBox);
+        if (!icon) return false;
+        const label = q(".delivery-times", buyBox);
+        return !DELIVERY_CONFIG.notAvailable.test(label ? label.textContent : "");
+    }
+
+    function renderDeliveryNote(buyBox) {
+        const purchaseArea = q(".ab-purchase-area", buyBox);
+        const addToCartForm = q('form[data-form-action="addToCart"]', purchaseArea || buyBox);
+        const existing = q(".ab-t007-delivery", buyBox);
+
+        if (!purchaseArea || !addToCartForm || !isAvailableNow(buyBox)) {
+            existing?.remove();
+            return;
+        }
+
+        const text = `Lieferung: <strong>${getDeliveryText()}</strong>`;
+
+        if (existing && existing.previousElementSibling === addToCartForm) {
+            const textEl = q(".ab-t007-delivery__text", existing);
+            if (textEl && textEl.innerHTML !== text) {
+                textEl.innerHTML = text;
+            }
+            return;
+        }
+
+        existing?.remove();
+        addToCartForm.insertAdjacentHTML(
+            "afterend",
+            `<div class="ab-t007-delivery">${ICONS.deliveryTruck}<span class="ab-t007-delivery__text">${text}</span></div>`
+        );
+    }
+
     function updatePurchaseArea(buyBox) {
         const addToCartForm = q('form[data-form-action="addToCart"]', buyBox);
         const addToCartBtn = q(".btn-add-to-cart", addToCartForm);
@@ -268,14 +375,36 @@
         const deliveryTimes = q(".delivery-times", buyBox);
         if (deliveryTimes) {
             deliveryTimes.classList.add("ab-availability");
+            const contentEl = q(".content", deliveryTimes);
+            if (contentEl && /sofort\s+verfügbar/i.test(contentEl.textContent)) {
+                contentEl.textContent = "Sofort lieferbar";
+            }
             purchaseArea.appendChild(deliveryTimes);
         }
+
+        renderDeliveryNote(buyBox);
 
         const customBtn = q(".btn-product-customization", buyBox);
         if (customBtn) {
             customBtn.classList.add("ab-personalize-link");
             customBtn.innerHTML = `${ICONS.pen}<span>Mit Namen oder Motiv personalisieren</span>`;
             purchaseArea.appendChild(customBtn);
+        }
+
+        if (buyBox.dataset.abDeliveryObserved !== "true") {
+            buyBox.dataset.abDeliveryObserved = "true";
+            let scheduled = false;
+            const observer = new MutationObserver(() => {
+                if (scheduled) return;
+                scheduled = true;
+                requestAnimationFrame(() => {
+                    scheduled = false;
+                    observer.disconnect();
+                    renderDeliveryNote(buyBox);
+                    observer.observe(buyBox, { childList: true, subtree: true });
+                });
+            });
+            observer.observe(buyBox, { childList: true, subtree: true });
         }
     }
 
@@ -335,12 +464,8 @@
         const offcanvasCards = offcanvas ? qq(".product-card", offcanvas) : [];
 
         const firstTitle =
-            q(".product-name__name, .product-card-title", offcanvasCards[0])?.textContent.trim() ||
-            q("h1.product-name__name", buyBox)?.textContent.trim() ||
-            "Dieser Artikel";
-        const secondTitle =
-            q(".product-name__name, .product-card-title", offcanvasCards[1])?.textContent.trim() ||
-            "trigema Geschenkbox";
+            q(".product-name__name, .product-card-title", offcanvasCards[0])?.textContent.trim() || q("h1.product-name__name", buyBox)?.textContent.trim() || "Dieser Artikel";
+        const secondTitle = q(".product-name__name, .product-card-title", offcanvasCards[1])?.textContent.trim() || "trigema Geschenkbox";
 
         const firstImgSrc = setcardImages[0]?.getAttribute("src") || "";
         const secondImgSrc = setcardImages[1]?.getAttribute("src") || "";
@@ -405,7 +530,7 @@
         const observer = new MutationObserver(
             debounce(() => {
                 appendArticleNumberRow(descBlock, articleNumber);
-            }, 50)
+            }, 50),
         );
         observer.observe(descBlock, { childList: true });
     }
