@@ -5,7 +5,7 @@
         site_url: "https://www.trigema.de",
         test_name: "Test001 [Trigema] - PDP - Visual Complexity of the PDP",
         page_initials: "AB-TEST001-ITERATION",
-        test_variation: 2,
+        test_variation: 1,
         test_version: 0.0001,
     };
 

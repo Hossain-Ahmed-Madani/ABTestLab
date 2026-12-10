@@ -25,3 +25,7 @@ Additional notes to consider:
 Code reviewed by:
 
 Peer reviewed by:
+
+Test Shell: https://app.varify.io/t/4UpC3LSA2o6zqBJ?msg=variation-updated&variation_id=71288&search=Test001+%5BTrigema%5D+-+PDP+-+Visual+Complexity+of+the+PDP+%5BIteration%5D
+
+Variation: https://www.trigema.de/herren/t-shirts/T-Shirt-aus-100-Baumwolle-anthrazit-XL.html?varify-qa=true&varify-force=47349-71288
