@@ -154,7 +154,8 @@
                     item.classList.add("ab-review-value");
                     const newTxt = item.dataset.abRawRating.replace(/\./g, ",");
                     const averageRating = calculateAverageRating();
-                    item.innerText = (averageRating ? averageRating : newTxt) + " / 5";
+                    const formattedRating = averageRating ? String(averageRating).replace(/\./g, ",") : newTxt;
+                    item.innerText = formattedRating + " / 5";
                 }
 
                 if (!item.classList.contains("ab-review-total") && txt.includes("Bewertungen")) {
@@ -467,8 +468,8 @@
             q(".product-name__name, .product-card-title", offcanvasCards[0])?.textContent.trim() || q("h1.product-name__name", buyBox)?.textContent.trim() || "Dieser Artikel";
         const secondTitle = q(".product-name__name, .product-card-title", offcanvasCards[1])?.textContent.trim() || "trigema Geschenkbox";
 
-        const firstImgSrc = setcardImages[0]?.getAttribute("src") || "";
-        const secondImgSrc = setcardImages[1]?.getAttribute("src") || "";
+        const firstImgSrc = setcardImages[0]?.getAttribute("src") || setcardImages[0]?.getAttribute("data-src") || "";
+        const secondImgSrc = setcardImages[1]?.getAttribute("src") || setcardImages[1]?.getAttribute("data-src") || "";
 
         const bundleCard = document.createElement("div");
         bundleCard.className = "ab-bundle-card";
