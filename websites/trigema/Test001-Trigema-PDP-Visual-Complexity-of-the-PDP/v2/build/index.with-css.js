@@ -5,6 +5,9 @@
       clearInterval(interval); // Stop checking once found
       var style = document.createElement("style");
       style.innerHTML = `@charset "UTF-8";
+.AB-TEST001-ITERATION .kmt-btn.kmt-btn-dark svg path {
+  fill: none;
+}
 .AB-TEST001-ITERATION .product-detail-content-inner-wrap {
   color: #262228;
 }
