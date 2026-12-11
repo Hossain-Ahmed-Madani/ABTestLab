@@ -87,3 +87,5 @@ Edit `<variation>/index.js` and `<variation>/style.scss` (relying on the running
    - Verify visual spacing, typography, clickable triggers (reviews scroll, modals/drawers, variant switches, expandable toggles), and that external drawers/modals remain visually unaffected.
 3. **Final steps**:
    - Do **not** run `npm run cli build`, `git commit`, or `git push` unless explicitly instructed by the user.
+4. **Learn & evolve this skill**:
+   - Whenever a test introduces a new reusable approach, functionality, QA safeguard, or edge-case fix, update this `SKILL.md` (confirming with the user before committing/pushing) so every A/B test turns into lasting experience for future tests.
