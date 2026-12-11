@@ -6,7 +6,7 @@
         test_name: "Test001 [Trigema] - PDP - Visual Complexity of the PDP",
         page_initials: "AB-TEST001-ITERATION",
         test_variation: 1,
-        test_version: 0.0001,
+        test_version: 0.0002,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
@@ -107,6 +107,19 @@
             : averageRating.toFixed(1);
     }
 
+    function scrollToReviewsSection() {
+        const reviewsSection =
+            q("main section:has(.rating-overview)") ||
+            qq("main h2")
+                .find((h) => /Kundenrezensionen|Bewertungen/i.test(h.textContent))
+                ?.closest("section") ||
+            q(".rating-overview")?.closest("section, .section, .container");
+
+        if (!reviewsSection) return;
+        const top = reviewsSection.getBoundingClientRect().top + window.scrollY - 24;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+
     function updateProductHeader(buyBox) {
         const productName = q(".product-name", buyBox);
         if (!productName) return "";
@@ -132,12 +145,14 @@
             }
         }
 
-        if (titleEl && heartForm && !q(".ab-title-row", productName)) {
+        if (titleEl && !q(".ab-title-row", productName)) {
             const titleRow = document.createElement("div");
             titleRow.className = "ab-title-row";
             titleEl.parentNode.insertBefore(titleRow, titleEl);
             titleRow.appendChild(titleEl);
-            titleRow.appendChild(heartForm);
+            if (heartForm) {
+                titleRow.appendChild(heartForm);
+            }
         }
 
         const applyReviewFormatting = () => {
@@ -161,6 +176,18 @@
                 if (!item.classList.contains("ab-review-total") && txt.includes("Bewertungen")) {
                     item.classList.add("ab-review-total");
                     item.innerText = txt;
+                    if (item.dataset.abReviewBound !== "true") {
+                        item.dataset.abReviewBound = "true";
+                        item.setAttribute("role", "button");
+                        item.setAttribute("tabindex", "0");
+                        item.addEventListener("click", scrollToReviewsSection);
+                        item.addEventListener("keydown", (event) => {
+                            if (event.key === "Enter" || event.key === " ") {
+                                event.preventDefault();
+                                scrollToReviewsSection();
+                            }
+                        });
+                    }
                 }
             });
         };
@@ -183,7 +210,7 @@
         priceRow.classList.add("ab-price-row");
         const taxNote = q(".tax-include", priceRow);
         if (taxNote) {
-            taxNote.textContent = "inkl. MwSt., zzgl. Versand · versandkostenfrei ab 150 €";
+            taxNote.textContent = "inkl. MwSt., zzgl. Versand · versandkostenfrei ab 150\u00a0€";
         }
 
         if (!priceRow.nextElementSibling?.classList.contains("ab-divider")) {
@@ -283,7 +310,7 @@
 
         const sizeChartLink = q(".product-variant__size-chart", sizeInfo);
         if (sizeChartLink && !q(".ab-icon", sizeChartLink)) {
-            sizeChartLink.insertAdjacentHTML("afterbegin", ICONS.ruler);
+            sizeChartLink.innerHTML = `${ICONS.ruler}<span class="ab-size-chart-desktop">Größentabelle &amp; Größenberater</span><span class="ab-size-chart-mobile">Größenberater</span>`;
         }
     }
 
@@ -330,17 +357,19 @@
 
     function renderDeliveryNote(buyBox) {
         const purchaseArea = q(".ab-purchase-area", buyBox);
-        const addToCartForm = q('form[data-form-action="addToCart"]', purchaseArea || buyBox);
+        const primaryAnchor =
+            q('form[data-form-action="addToCart"]', purchaseArea || buyBox) ||
+            q(".ab-personalize-cta", purchaseArea || buyBox);
         const existing = q(".ab-t007-delivery", buyBox);
 
-        if (!purchaseArea || !addToCartForm || !isAvailableNow(buyBox)) {
+        if (!purchaseArea || !primaryAnchor || !isAvailableNow(buyBox)) {
             existing?.remove();
             return;
         }
 
         const text = `Lieferung: <strong>${getDeliveryText()}</strong>`;
 
-        if (existing && existing.previousElementSibling === addToCartForm) {
+        if (existing && existing.previousElementSibling === primaryAnchor) {
             const textEl = q(".ab-t007-delivery__text", existing);
             if (textEl && textEl.innerHTML !== text) {
                 textEl.innerHTML = text;
@@ -349,7 +378,7 @@
         }
 
         existing?.remove();
-        addToCartForm.insertAdjacentHTML(
+        primaryAnchor.insertAdjacentHTML(
             "afterend",
             `<div class="ab-t007-delivery">${ICONS.deliveryTruck}<span class="ab-t007-delivery__text">${text}</span></div>`
         );
@@ -362,7 +391,12 @@
             addToCartBtn.insertAdjacentHTML("afterbegin", ICONS.bag);
         }
 
-        const purchaseRow = addToCartForm?.closest(".product-detail-attribute-row");
+        const deliveryTimes = q(".delivery-times", buyBox);
+        const customBtn = q(".btn-product-customization", buyBox);
+        const purchaseRow =
+            addToCartForm?.closest(".product-detail-attribute-row") ||
+            customBtn?.closest(".product-detail-attribute-row") ||
+            deliveryTimes?.closest(".product-detail-attribute-row");
         if (!purchaseRow) return;
 
         let purchaseArea = q(".ab-purchase-area", purchaseRow);
@@ -370,10 +404,17 @@
             purchaseArea = document.createElement("div");
             purchaseArea.className = "ab-purchase-area";
             purchaseRow.appendChild(purchaseArea);
-            purchaseArea.appendChild(addToCartForm);
         }
 
-        const deliveryTimes = q(".delivery-times", buyBox);
+        if (addToCartForm) {
+            purchaseArea.appendChild(addToCartForm);
+        } else if (customBtn) {
+            customBtn.classList.add("ab-personalize-cta");
+            const labelText = customBtn.textContent.trim() || "Jetzt Personalisieren";
+            customBtn.innerHTML = `${ICONS.pen}<span>${labelText}</span>`;
+            purchaseArea.appendChild(customBtn);
+        }
+
         if (deliveryTimes) {
             deliveryTimes.classList.add("ab-availability");
             const contentEl = q(".content", deliveryTimes);
@@ -385,8 +426,7 @@
 
         renderDeliveryNote(buyBox);
 
-        const customBtn = q(".btn-product-customization", buyBox);
-        if (customBtn) {
+        if (addToCartForm && customBtn) {
             customBtn.classList.add("ab-personalize-link");
             customBtn.innerHTML = `${ICONS.pen}<span>Mit Namen oder Motiv personalisieren</span>`;
             purchaseArea.appendChild(customBtn);
@@ -423,7 +463,7 @@
             <div class="ab-trust-item">
                 ${ICONS.truck}
                 <div class="ab-trust-text">
-                    <p class="ab-trust-title">Versandkostenfrei ab 150 €</p>
+                    <p class="ab-trust-title">Versandkostenfrei ab 150&nbsp;€</p>
                     <p class="ab-trust-sub">Versand mit DHL &amp; DPD</p>
                 </div>
             </div>
@@ -465,8 +505,14 @@
         const offcanvasCards = offcanvas ? qq(".product-card", offcanvas) : [];
 
         const firstTitle =
-            q(".product-name__name, .product-card-title", offcanvasCards[0])?.textContent.trim() || q("h1.product-name__name", buyBox)?.textContent.trim() || "Dieser Artikel";
-        const secondTitle = q(".product-name__name, .product-card-title", offcanvasCards[1])?.textContent.trim() || "trigema Geschenkbox";
+            setcardImages[0]?.getAttribute("alt")?.trim() ||
+            q(".product-name__name, .product-card-title", offcanvasCards[0])?.textContent.trim() ||
+            q("h1.product-name__name", buyBox)?.textContent.trim() ||
+            "Dieser Artikel";
+        const secondTitle =
+            setcardImages[1]?.getAttribute("alt")?.trim() ||
+            q(".product-name__name, .product-card-title", offcanvasCards[1])?.textContent.trim() ||
+            "Passend zu deinem Artikel";
 
         const firstImgSrc = setcardImages[0]?.getAttribute("src") || setcardImages[0]?.getAttribute("data-src") || "";
         const secondImgSrc = setcardImages[1]?.getAttribute("src") || setcardImages[1]?.getAttribute("data-src") || "";
@@ -500,9 +546,18 @@
             </button>
         `;
 
-        const ctaBtn = q(".ab-bundle-cta", bundleCard);
-        ctaBtn?.addEventListener("click", () => {
+        const openBundleDrawer = () => {
             setcardTrigger?.click();
+        };
+
+        const ctaBtn = q(".ab-bundle-cta", bundleCard);
+        ctaBtn?.addEventListener("click", openBundleDrawer);
+
+        qq(
+            ".ab-bundle-item .ab-bundle-thumb, .ab-bundle-item .ab-bundle-name, .ab-bundle-item .ab-bundle-role",
+            bundleCard,
+        ).forEach((el) => {
+            el.addEventListener("click", openBundleDrawer);
         });
 
         buyBox.appendChild(bundleCard);
@@ -555,7 +610,6 @@
         if (window[page_initials] === true) return;
         q("body").classList.add(page_initials, `${page_initials}--v${test_variation}`, `${page_initials}--version:${test_version}`);
         window[page_initials] = true;
-        console.table(TEST_CONFIG);
 
         updateLayout();
     }
@@ -564,7 +618,7 @@
         return !!(
             q(`body.cl-details:not(.${page_initials})`) &&
             q(".product-detail-content-inner-wrap .product-detail-buy-box .product-name h1") &&
-            q(".product-detail-content-inner-wrap .product-detail-buy-box .btn-add-to-cart")
+            q(".product-detail-content-inner-wrap .product-detail-buy-box .price-compare, .product-detail-content-inner-wrap .product-detail-buy-box .btn-add-to-cart, .product-detail-content-inner-wrap .product-detail-buy-box .btn-product-customization")
         );
     }
 
@@ -572,7 +626,6 @@
         await waitForElementAsync(checkForItems);
         init();
     } catch (error) {
-        console.warn(error);
         return false;
     }
 })();
