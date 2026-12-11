@@ -41,7 +41,7 @@ websites/
 ## 3. Standard Variation Structure (Always Follow)
 
 ### `index.js`
-Follow the `skeleton/variation/default/index.js` structure inside a self-invoking async IIFE:
+Follow the `skeleton/variation/default/index.js` structure inside a self-invoking async IIFE (with an optional top comment for ticket/doc/Figma/preview links):
 
 ```js
 (async () => {
@@ -57,7 +57,11 @@ Follow the `skeleton/variation/default/index.js` structure inside a self-invokin
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
 
-    // Helpers: waitForElementAsync, q, qq, debounce
+    const ASSETS = {
+        // Inline SVGs (/* HTML */ `...`) and image URLs
+    };
+
+    // Reuse skeleton helpers: waitForElementAsync, waitForElement, q, qq, debounce, mutationObserverFunction
 
     function updateLayout() {
         // Call small, single-purpose DOM update functions
@@ -71,7 +75,6 @@ Follow the `skeleton/variation/default/index.js` structure inside a self-invokin
             `${page_initials}--version:${test_version}`
         );
         window[page_initials] = true;
-        console.table(TEST_CONFIG);
 
         updateLayout();
     }
@@ -84,27 +87,29 @@ Follow the `skeleton/variation/default/index.js` structure inside a self-invokin
         await waitForElementAsync(checkForItems);
         init();
     } catch (error) {
-        console.warn(error);
         return false;
     }
 })();
 ```
 
 ### `style.scss`
+- Follow `skeleton/variation/default/style.scss` (keep `.BODY-WRAPPER-CLASS` breakpoint scaffold `768px` / `991px` / `1200px` as reference).
 - Scope **all** styles under `.${page_initials}` (and the target section container when only part of the page changes, e.g., `.AB-TEST001 .target-container { ... }`).
+- Use `ab-*` BEM class names (`ab-block__element`, `ab-block--modifier`) and body/root state classes for toggles.
 - Never write unscoped global CSS rules that can leak onto other pages or untouched sections.
 
 ---
 
 ## 4. Clean, Simple & Readable Code Standards
 
-1. **Modular functions**: Break `updateLayout()` into clear, single-purpose helpers (e.g., `updateHeader()`, `updateVariants()`, `insertTrustBox()`). Keep nesting shallow and use early returns.
-2. **Idempotent DOM updates**: Guard injected elements (e.g., check if `.ab-*` already exists or use `dataset` flags) so re-runs or `MutationObserver` callbacks never duplicate elements.
-3. **Preserve native behavior**: Keep existing `<form>`, `<input>`, `<a>`, `<button>`, `onclick`, and `data-*` triggers working rather than replacing interactive controls with static clones.
-4. **No leaked base styles or broken toggles**:
+1. **Modular & non-blocking**: Break `updateLayout()` into clear, single-purpose helpers (e.g., `updateHeader()`, `updateVariants()`, `insertTrustBox()`). Gate `checkForItems()` on core page readiness only, and guard optional sections independently (or via per-section `waitForElementAsync(...).then(...).catch(() => {})`). Keep nesting shallow and use early returns.
+2. **Prefer `insertAdjacentHTML` & `insertAdjacentElement`**: Use `target.insertAdjacentHTML(..., /* HTML */ \`...\`)` (with `.map(...).join("")` for lists) for new markup and `anchor.insertAdjacentElement(...)` for moving existing nodes. Reserve `document.createElement` + `appendChild` for wrapping live stateful nodes.
+3. **Idempotent DOM updates**: Guard injected elements (e.g., check if `.ab-*` already exists or use `dataset` flags) so re-runs or `MutationObserver` callbacks never duplicate elements.
+4. **Preserve native behavior**: Keep existing `<form>`, `<input>`, `<a>`, `<button>`, `onclick`, and `data-*` triggers working rather than replacing interactive controls with static clones.
+5. **No leaked base styles or broken toggles**:
    - Inspect the live site's CSS before styling so pseudo-elements (`::before`/`::after`), button resets, and margins are handled explicitly.
    - Never override `display` unconditionally on native toggle elements (such as collapsible triggers or `.default`/`.active` icon pairs).
-5. **Typography & assets**:
+6. **Typography & assets**:
    - Use the live site's native font unless instructed otherwise (do not import Figma fallback fonts like `Inter` when the site uses its own font).
    - Use inline `<svg>` icons or existing site assets — never leave temporary Figma asset URLs in code.
-6. **Verify before finishing**: Run `node --check <variation>/index.js` and verify `<variation>/style.scss` compiles cleanly with Sass (`node ./node_modules/sass/sass.js`).
+7. **Verify before finishing**: Run `node --check <variation>/index.js` and verify `<variation>/style.scss` compiles cleanly with Sass (`node ./node_modules/sass/sass.js`).
