@@ -5,11 +5,15 @@
       clearInterval(interval); // Stop checking once found
       var style = document.createElement("style");
       style.innerHTML = `@charset "UTF-8";
-.AB-TEST001-ITERATION .kmt-btn.kmt-btn-dark svg path {
-  fill: none;
-}
 .AB-TEST001-ITERATION .product-detail-content-inner-wrap {
   color: #262228;
+}
+.AB-TEST001-ITERATION
+  .product-detail-content-inner-wrap
+  .kmt-btn.kmt-btn-dark
+  svg
+  path {
+  fill: none;
 }
 .AB-TEST001-ITERATION .product-detail-content-inner-wrap .ab-hidden-sku,
 .AB-TEST001-ITERATION .product-detail-content-inner-wrap .ab-hidden-commitment,
@@ -304,6 +308,16 @@
   align-items: center;
   gap: 6px;
   margin: 0;
+}
+.AB-TEST001-ITERATION
+  .product-detail-content-inner-wrap
+  .product-name
+  .product-name__group--items-center:empty,
+.AB-TEST001-ITERATION
+  .product-detail-content-inner-wrap
+  .product-name
+  .product-name__group--items-center:not(:has(> *)) {
+  display: none;
 }
 @media screen and (min-width: 768px) {
   .AB-TEST001-ITERATION
@@ -640,8 +654,7 @@
   font-weight: 400;
   line-height: 20px;
   color: #1b509f;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration: none;
   white-space: nowrap;
 }
 @media screen and (min-width: 768px) {
@@ -651,6 +664,57 @@
     .product-variant__info--size
     .product-variant__size-chart {
     gap: 6px;
+  }
+}
+.AB-TEST001-ITERATION
+  .product-detail-content-inner-wrap
+  .product-variant-wrapper
+  .product-variant__info--size
+  .product-variant__size-chart
+  .ab-size-chart-desktop,
+.AB-TEST001-ITERATION
+  .product-detail-content-inner-wrap
+  .product-variant-wrapper
+  .product-variant__info--size
+  .product-variant__size-chart
+  .ab-size-chart-mobile {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.AB-TEST001-ITERATION
+  .product-detail-content-inner-wrap
+  .product-variant-wrapper
+  .product-variant__info--size
+  .product-variant__size-chart
+  .ab-size-chart-desktop {
+  display: none;
+}
+@media screen and (min-width: 768px) {
+  .AB-TEST001-ITERATION
+    .product-detail-content-inner-wrap
+    .product-variant-wrapper
+    .product-variant__info--size
+    .product-variant__size-chart
+    .ab-size-chart-desktop {
+    display: inline;
+  }
+}
+.AB-TEST001-ITERATION
+  .product-detail-content-inner-wrap
+  .product-variant-wrapper
+  .product-variant__info--size
+  .product-variant__size-chart
+  .ab-size-chart-mobile {
+  display: inline;
+}
+@media screen and (min-width: 768px) {
+  .AB-TEST001-ITERATION
+    .product-detail-content-inner-wrap
+    .product-variant-wrapper
+    .product-variant__info--size
+    .product-variant__size-chart
+    .ab-size-chart-mobile {
+    display: none;
   }
 }
 .AB-TEST001-ITERATION
@@ -712,7 +776,7 @@
     .product-detail-content-inner-wrap
     .product-variant-wrapper
     .product-variant__selector--color
-    a.product-color {
+    .product-color {
     width: 30px;
     height: 30px;
     border-radius: 50%;
@@ -732,7 +796,7 @@
     .product-detail-content-inner-wrap
     .product-variant-wrapper
     .product-variant__selector--color
-    a.product-color {
+    .product-color {
     width: 36px;
     height: 36px;
   }
@@ -742,7 +806,7 @@
     .product-detail-content-inner-wrap
     .product-variant-wrapper
     .product-variant__selector--color
-    a.product-color::after {
+    .product-color::after {
     content: none;
     display: none;
   }
@@ -750,7 +814,7 @@
     .product-detail-content-inner-wrap
     .product-variant-wrapper
     .product-variant__selector--color
-    a.product-color.product-color--active {
+    .product-color.product-color--active {
     width: 32px;
     height: 32px;
     border: 1.5px solid #262228;
@@ -762,7 +826,7 @@
     .product-detail-content-inner-wrap
     .product-variant-wrapper
     .product-variant__selector--color
-    a.product-color.product-color--active {
+    .product-color.product-color--active {
     width: 39px;
     height: 39px;
     box-shadow: inset 0 0 0 2.5px #ffffff;
@@ -815,8 +879,8 @@
   .product-detail-content-inner-wrap
   .product-variant-wrapper
   .product-variant__selector--size {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 9px;
   width: 100%;
 }
@@ -825,23 +889,35 @@
     .product-detail-content-inner-wrap
     .product-variant-wrapper
     .product-variant__selector--size {
-    flex-wrap: wrap;
+    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
     gap: 7px;
+  }
+  .AB-TEST001-ITERATION
+    .product-detail-content-inner-wrap
+    .product-variant-wrapper
+    .product-variant__selector--size:not(:has(> .product-size:nth-child(5))) {
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  }
+  .AB-TEST001-ITERATION
+    .product-detail-content-inner-wrap
+    .product-variant-wrapper
+    .product-variant__selector--size:has(> .product-size:nth-child(9)) {
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
   }
 }
 .AB-TEST001-ITERATION
   .product-detail-content-inner-wrap
   .product-variant-wrapper
   .product-variant__selector--size
-  a.product-size {
+  .product-size {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 1 1 calc(25% - 7px);
-  min-width: 64px;
+  width: 100%;
+  min-width: 0;
   height: 48px;
   margin: 0;
-  padding: 0 8px;
+  padding: 0 6px;
   background-color: #ffffff;
   border: 1px solid #e0dfe0;
   border-radius: 4px;
@@ -853,21 +929,11 @@
   text-decoration: none;
   box-sizing: border-box;
 }
-@media screen and (min-width: 768px) {
-  .AB-TEST001-ITERATION
-    .product-detail-content-inner-wrap
-    .product-variant-wrapper
-    .product-variant__selector--size
-    a.product-size {
-    flex: 1 1 0;
-    min-width: 44px;
-  }
-}
 .AB-TEST001-ITERATION
   .product-detail-content-inner-wrap
   .product-variant-wrapper
   .product-variant__selector--size
-  a.product-size.product-size--active {
+  .product-size.product-size--active {
   border: 2px solid #262228;
   font-weight: 500;
 }
@@ -875,7 +941,21 @@
   .product-detail-content-inner-wrap
   .product-variant-wrapper
   .product-variant__selector--size
-  a.product-size:hover:not(.product-size--active) {
+  .product-size.product-size--disabled,
+.AB-TEST001-ITERATION
+  .product-detail-content-inner-wrap
+  .product-variant-wrapper
+  .product-variant__selector--size
+  .product-size.product-size--unavailable {
+  cursor: default;
+}
+.AB-TEST001-ITERATION
+  .product-detail-content-inner-wrap
+  .product-variant-wrapper
+  .product-variant__selector--size
+  .product-size:hover:not(.product-size--active):not(
+    .product-size--disabled
+  ):not(.product-size--unavailable) {
   border-color: #7d7a7e;
 }
 .AB-TEST001-ITERATION .product-detail-content-inner-wrap .ab-purchase-area {
@@ -1108,6 +1188,51 @@
 }
 .AB-TEST001-ITERATION
   .product-detail-content-inner-wrap
+  button.btn-product-customization.ab-personalize-cta {
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #262228;
+  border: 1px solid #262228;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  color: #ffffff;
+  cursor: pointer;
+}
+.AB-TEST001-ITERATION
+  .product-detail-content-inner-wrap
+  button.btn-product-customization.ab-personalize-cta:hover {
+  background-color: #3a353d;
+  border-color: #3a353d;
+  color: #ffffff;
+}
+.AB-TEST001-ITERATION
+  .product-detail-content-inner-wrap
+  button.btn-product-customization.ab-personalize-cta
+  svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none !important;
+}
+.AB-TEST001-ITERATION
+  .product-detail-content-inner-wrap
+  button.btn-product-customization.ab-personalize-cta
+  svg
+  path {
+  fill: none !important;
+  stroke: #ffffff !important;
+}
+.AB-TEST001-ITERATION
+  .product-detail-content-inner-wrap
   button.btn-product-customization.ab-personalize-link {
   display: inline-flex;
   align-items: center;
@@ -1318,6 +1443,7 @@
   object-fit: cover;
   border-radius: 2px;
   flex-shrink: 0;
+  cursor: pointer;
 }
 .AB-TEST001-ITERATION
   .product-detail-content-inner-wrap
@@ -1325,6 +1451,7 @@
   .ab-bundle-meta {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 2px;
   min-width: 0;
 }
@@ -1337,6 +1464,7 @@
   font-weight: 500;
   line-height: 20px;
   color: #262228;
+  cursor: pointer;
 }
 .AB-TEST001-ITERATION
   .product-detail-content-inner-wrap
@@ -1347,6 +1475,7 @@
   font-weight: 400;
   line-height: 18px;
   color: #7d7a7e;
+  cursor: pointer;
 }
 .AB-TEST001-ITERATION
   .product-detail-content-inner-wrap
@@ -1670,13 +1799,9 @@
 })();
 (async () => {
   const TEST_CONFIG = {
-    client: "Netzproduzenten",
-    project: "Trigema",
-    site_url: "https://www.trigema.de",
-    test_name: "Test001 [Trigema] - PDP - Visual Complexity of the PDP",
     page_initials: "AB-TEST001-ITERATION",
-    test_variation: 2,
-    test_version: 0.0001,
+    test_variation: 1,
+    test_version: 0.0002,
   };
 
   const { page_initials, test_variation, test_version } = TEST_CONFIG;
@@ -1783,6 +1908,20 @@
       : averageRating.toFixed(1);
   }
 
+  function scrollToReviewsSection() {
+    const reviewsSection =
+      q("main section:has(.rating-overview)") ||
+      qq("main h2")
+        .find((h) => /Kundenrezensionen|Bewertungen/i.test(h.textContent))
+        ?.closest("section") ||
+      q(".rating-overview")?.closest("section, .section, .container");
+
+    if (!reviewsSection) return;
+    const top =
+      reviewsSection.getBoundingClientRect().top + window.scrollY - 24;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
   function updateProductHeader(buyBox) {
     const productName = q(".product-name", buyBox);
     if (!productName) return "";
@@ -1808,12 +1947,14 @@
       }
     }
 
-    if (titleEl && heartForm && !q(".ab-title-row", productName)) {
+    if (titleEl && !q(".ab-title-row", productName)) {
       const titleRow = document.createElement("div");
       titleRow.className = "ab-title-row";
       titleEl.parentNode.insertBefore(titleRow, titleEl);
       titleRow.appendChild(titleEl);
-      titleRow.appendChild(heartForm);
+      if (heartForm) {
+        titleRow.appendChild(heartForm);
+      }
     }
 
     const applyReviewFormatting = () => {
@@ -1844,10 +1985,22 @@
 
         if (
           !item.classList.contains("ab-review-total") &&
-          txt.includes("Bewertungen")
+          txt.includes("Bewertung")
         ) {
           item.classList.add("ab-review-total");
           item.innerText = txt;
+          if (item.dataset.abReviewBound !== "true") {
+            item.dataset.abReviewBound = "true";
+            item.setAttribute("role", "button");
+            item.setAttribute("tabindex", "0");
+            item.addEventListener("click", scrollToReviewsSection);
+            item.addEventListener("keydown", (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                scrollToReviewsSection();
+              }
+            });
+          }
         }
       });
     };
@@ -1874,7 +2027,7 @@
     const taxNote = q(".tax-include", priceRow);
     if (taxNote) {
       taxNote.textContent =
-        "inkl. MwSt., zzgl. Versand · versandkostenfrei ab 150 €";
+        "inkl. MwSt., zzgl. Versand · versandkostenfrei ab 150\u00a0€";
     }
 
     if (!priceRow.nextElementSibling?.classList.contains("ab-divider")) {
@@ -1885,7 +2038,7 @@
   }
 
   function syncColorSwatchesState(selector, isDesktop) {
-    const swatches = qq("a.product-color", selector);
+    const swatches = qq(".product-color", selector);
     const existingBtn = q(".ab-more-colors-btn", selector);
 
     if (!isDesktop) {
@@ -1984,7 +2137,7 @@
 
     const sizeChartLink = q(".product-variant__size-chart", sizeInfo);
     if (sizeChartLink && !q(".ab-icon", sizeChartLink)) {
-      sizeChartLink.insertAdjacentHTML("afterbegin", ICONS.ruler);
+      sizeChartLink.innerHTML = `${ICONS.ruler}<span class="ab-size-chart-desktop">Größentabelle &amp; Größenberater</span><span class="ab-size-chart-mobile">Größenberater</span>`;
     }
   }
 
@@ -2039,20 +2192,19 @@
 
   function renderDeliveryNote(buyBox) {
     const purchaseArea = q(".ab-purchase-area", buyBox);
-    const addToCartForm = q(
-      'form[data-form-action="addToCart"]',
-      purchaseArea || buyBox,
-    );
+    const primaryAnchor =
+      q('form[data-form-action="addToCart"]', purchaseArea || buyBox) ||
+      q(".ab-personalize-cta", purchaseArea || buyBox);
     const existing = q(".ab-t007-delivery", buyBox);
 
-    if (!purchaseArea || !addToCartForm || !isAvailableNow(buyBox)) {
+    if (!purchaseArea || !primaryAnchor || !isAvailableNow(buyBox)) {
       existing?.remove();
       return;
     }
 
     const text = `Lieferung: <strong>${getDeliveryText()}</strong>`;
 
-    if (existing && existing.previousElementSibling === addToCartForm) {
+    if (existing && existing.previousElementSibling === primaryAnchor) {
       const textEl = q(".ab-t007-delivery__text", existing);
       if (textEl && textEl.innerHTML !== text) {
         textEl.innerHTML = text;
@@ -2061,7 +2213,7 @@
     }
 
     existing?.remove();
-    addToCartForm.insertAdjacentHTML(
+    primaryAnchor.insertAdjacentHTML(
       "afterend",
       `<div class="ab-t007-delivery">${ICONS.deliveryTruck}<span class="ab-t007-delivery__text">${text}</span></div>`,
     );
@@ -2074,7 +2226,12 @@
       addToCartBtn.insertAdjacentHTML("afterbegin", ICONS.bag);
     }
 
-    const purchaseRow = addToCartForm?.closest(".product-detail-attribute-row");
+    const deliveryTimes = q(".delivery-times", buyBox);
+    const customBtn = q(".btn-product-customization", buyBox);
+    const purchaseRow =
+      addToCartForm?.closest(".product-detail-attribute-row") ||
+      customBtn?.closest(".product-detail-attribute-row") ||
+      deliveryTimes?.closest(".product-detail-attribute-row");
     if (!purchaseRow) return;
 
     let purchaseArea = q(".ab-purchase-area", purchaseRow);
@@ -2082,10 +2239,17 @@
       purchaseArea = document.createElement("div");
       purchaseArea.className = "ab-purchase-area";
       purchaseRow.appendChild(purchaseArea);
-      purchaseArea.appendChild(addToCartForm);
     }
 
-    const deliveryTimes = q(".delivery-times", buyBox);
+    if (addToCartForm) {
+      purchaseArea.appendChild(addToCartForm);
+    } else if (customBtn) {
+      customBtn.classList.add("ab-personalize-cta");
+      const labelText = customBtn.textContent.trim() || "Jetzt Personalisieren";
+      customBtn.innerHTML = `${ICONS.pen}<span>${labelText}</span>`;
+      purchaseArea.appendChild(customBtn);
+    }
+
     if (deliveryTimes) {
       deliveryTimes.classList.add("ab-availability");
       const contentEl = q(".content", deliveryTimes);
@@ -2097,8 +2261,7 @@
 
     renderDeliveryNote(buyBox);
 
-    const customBtn = q(".btn-product-customization", buyBox);
-    if (customBtn) {
+    if (addToCartForm && customBtn) {
       customBtn.classList.add("ab-personalize-link");
       customBtn.innerHTML = `${ICONS.pen}<span>Mit Namen oder Motiv personalisieren</span>`;
       purchaseArea.appendChild(customBtn);
@@ -2137,7 +2300,7 @@
             <div class="ab-trust-item">
                 ${ICONS.truck}
                 <div class="ab-trust-text">
-                    <p class="ab-trust-title">Versandkostenfrei ab 150 €</p>
+                    <p class="ab-trust-title">Versandkostenfrei ab 150&nbsp;€</p>
                     <p class="ab-trust-sub">Versand mit DHL &amp; DPD</p>
                 </div>
             </div>
@@ -2182,6 +2345,7 @@
     const offcanvasCards = offcanvas ? qq(".product-card", offcanvas) : [];
 
     const firstTitle =
+      setcardImages[0]?.getAttribute("alt")?.trim() ||
       q(
         ".product-name__name, .product-card-title",
         offcanvasCards[0],
@@ -2189,10 +2353,12 @@
       q("h1.product-name__name", buyBox)?.textContent.trim() ||
       "Dieser Artikel";
     const secondTitle =
+      setcardImages[1]?.getAttribute("alt")?.trim() ||
       q(
         ".product-name__name, .product-card-title",
         offcanvasCards[1],
-      )?.textContent.trim() || "trigema Geschenkbox";
+      )?.textContent.trim() ||
+      "Passend zu deinem Artikel";
 
     const firstImgSrc =
       setcardImages[0]?.getAttribute("src") ||
@@ -2232,9 +2398,18 @@
             </button>
         `;
 
-    const ctaBtn = q(".ab-bundle-cta", bundleCard);
-    ctaBtn?.addEventListener("click", () => {
+    const openBundleDrawer = () => {
       setcardTrigger?.click();
+    };
+
+    const ctaBtn = q(".ab-bundle-cta", bundleCard);
+    ctaBtn?.addEventListener("click", openBundleDrawer);
+
+    qq(
+      ".ab-bundle-item .ab-bundle-thumb, .ab-bundle-item .ab-bundle-name, .ab-bundle-item .ab-bundle-role",
+      bundleCard,
+    ).forEach((el) => {
+      el.addEventListener("click", openBundleDrawer);
     });
 
     buyBox.appendChild(bundleCard);
@@ -2291,7 +2466,6 @@
       `${page_initials}--version:${test_version}`,
     );
     window[page_initials] = true;
-    console.table(TEST_CONFIG);
 
     updateLayout();
   }
@@ -2303,7 +2477,7 @@
         ".product-detail-content-inner-wrap .product-detail-buy-box .product-name h1",
       ) &&
       q(
-        ".product-detail-content-inner-wrap .product-detail-buy-box .btn-add-to-cart",
+        ".product-detail-content-inner-wrap .product-detail-buy-box .price-compare, .product-detail-content-inner-wrap .product-detail-buy-box .btn-add-to-cart, .product-detail-content-inner-wrap .product-detail-buy-box .btn-product-customization",
       )
     );
   }
@@ -2312,7 +2486,6 @@
     await waitForElementAsync(checkForItems);
     init();
   } catch (error) {
-    console.warn(error);
     return false;
   }
 })();

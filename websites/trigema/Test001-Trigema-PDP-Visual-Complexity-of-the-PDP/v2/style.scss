@@ -437,7 +437,7 @@
                         display: inline-block !important;
                     }
 
-                    a.product-color {
+                    .product-color {
                         width: 30px;
                         height: 30px;
                         border-radius: 50%;
@@ -513,6 +513,14 @@
                 @media screen and (min-width: 768px) {
                     grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
                     gap: 7px;
+
+                    &:not(:has(> .product-size:nth-child(5))) {
+                        grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+                    }
+
+                    &:has(> .product-size:nth-child(9)) {
+                        grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+                    }
                 }
 
                 .product-size {

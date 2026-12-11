@@ -173,7 +173,7 @@
                     item.innerText = formattedRating + " / 5";
                 }
 
-                if (!item.classList.contains("ab-review-total") && txt.includes("Bewertungen")) {
+                if (!item.classList.contains("ab-review-total") && txt.includes("Bewertung")) {
                     item.classList.add("ab-review-total");
                     item.innerText = txt;
                     if (item.dataset.abReviewBound !== "true") {
@@ -221,7 +221,7 @@
     }
 
     function syncColorSwatchesState(selector, isDesktop) {
-        const swatches = qq("a.product-color", selector);
+        const swatches = qq(".product-color", selector);
         const existingBtn = q(".ab-more-colors-btn", selector);
 
         if (!isDesktop) {
