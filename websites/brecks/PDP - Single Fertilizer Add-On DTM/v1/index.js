@@ -30,6 +30,22 @@
             imageUrl: "https://www.brecks.com/cdn/shop/files/77723.webp?v=1776109594&width=1200",
         },
 
+        rose: {
+            productCategory: "Rose Bushes",
+            plantFood: "Roses Alive!™ All-Natural Fertilizer",
+            sku: "79416",
+            variantId: "53061161943406",
+            "properties[_singleitemdetails]": "Ships Year-round",
+            "properties[_restricted_states]": "E AK CA GU HI ID MI ND PA PR VI WI",
+            productId: "14901738799470" /* data-lion-price-for-product-id */,
+            productPrice: "29.99",
+            bulletPoint1: "Recommended for roses",
+            bulletPoint2: "Stronger roots and bigger, brighter blooms",
+            bulletPoint3: "Apply twice yearly for thriving , healthy roses",
+            productUrl: "https://www.brecks.com/products/roses-alive-all-natural-fertilizer",
+            imageUrl: "https://www.brecks.com/cdn/shop/files/79416.webp?v=1776105711&width=1200",
+        },
+
         daylily: {
             productCategory: "Daylily",
             plantFood: "Daylilies Food",
@@ -64,8 +80,7 @@
         },
     };
 
-    const ANCHOR_SELECTOR =
-        ".product__price-block.product__block.product__block--medium, .product__controls-group.product__variants-wrapper.product__block.product__block--medium";
+    const ANCHOR_SELECTOR = ".product__price-block.product__block.product__block--medium, .product__controls-group.product__variants-wrapper.product__block.product__block--medium";
     const CTA_TEXT_SELECTOR = "#AddToCart #addcarttext, .sticky-atc-bar__button button[name='add'] span[data-add-to-cart-text]";
     const CTA_BUTTON_SELECTOR = "#AddToCart, .sticky-atc-bar__button button[name='add']";
 
@@ -163,17 +178,18 @@
     }
 
     function getFertilizerInfo() {
-        const pathname = window.location.pathname.toLowerCase();
-        // Whole-word match so e.g. "irish-moss" does not count as iris.
-        if (/(^|[^a-z])iris(es)?([^a-z]|$)/.test(pathname)) {
+        const pathname = window.location.pathname;
+        if (pathname.includes("iris")) {
             return DATA["iris"];
-        } else if (/(^|[^a-z])day-?lil(y|ies)([^a-z]|$)/.test(pathname)) {
+        } else if (pathname.includes("daylily")) {
             return DATA["daylily"];
+        } else if (pathname.includes("rose")) {
+            return DATA["rose"];
         } else {
             return DATA["all"] /* default */;
         }
     }
-
+    
     function getCategoryName() {
         const { productCategory } = getFertilizerInfo();
         if (productCategory !== "all") return productCategory;
@@ -182,9 +198,7 @@
     }
 
     function getMainPrice() {
-        const el = q(
-            "button.selected [data-lion-price-for-product-id], .product__price-block.product__block.product__block--medium .product__price [data-lion-price-for-product-id]",
-        );
+        const el = q("button.selected [data-lion-price-for-product-id], .product__price-block.product__block.product__block--medium .product__price [data-lion-price-for-product-id]");
         const text = el ? el.textContent : "";
         const matches = text.match(/\$\s*[\d,]+(?:\.\d+)?/g);
         if (matches) return parseFloat(matches[matches.length - 1].replace(/[^\d.]/g, ""));
