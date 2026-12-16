@@ -37,6 +37,7 @@ Before writing code, check `description.md` (if present) and ask the user for an
    - Map exact selectors, tag variants, attributes (`data-*`, `alt`, `onclick`), async/lazy blocks (reviews, off-canvas drawers, modals), and external drawers/modals sharing class names outside your target container so CSS never bleeds into them.
    - Inspect compiled site stylesheets for rules affecting target elements: `::before`/`::after` rings, margins/paddings on rows, `!important` button/SVG fills, fixed square widths (`width`/`height`), and native show/hide classes (`.hide`, `.active`).
    - Measure container widths at target desktop and mobile viewports so multi-item rows fit cleanly without unintended wrapping.
+   - **Site-specific inspection & mobile shell**: For `domyown.com`, always open the domain in the visible Antigravity `browser` subagent pane (instead of Chrome DevTools MCP) so you can navigate and inspect the live DOM/styles (note that the pane blocks custom JS/CSS injection); confirm `body#mobile` first (or visit `/?to_mobile=true` and reload if absent). On multi-step flows, sample all branch options (including disabled/error states) to confirm card templates match.
 
 ---
 
@@ -46,7 +47,9 @@ Edit `<variation>/index.js` and `<variation>/style.scss` (relying on the running
 
 1. **JS (`index.js`) — Simple, Non-Blocking & Modular**:
    - Set accurate `TEST_CONFIG` values (`client`, `project`, `site_url`, `test_name`, `page_initials`, `test_variation`, `test_version`).
-   - **Non-blocking gating (`checkForItems`)**: Wait only for the page-type container and core primary anchor (e.g., product title + main wrapper). Never block the whole variation on optional elements (like add-to-cart, reviews, wishlist, or bundles) that may be absent on some target pages; guard every section helper independently (`if (!el) return;`).
+   - **Non-blocking gating (`checkForItems`)**: Wait only for the page-type container and core primary anchor (e.g., product title + main wrapper). On reactive/SPA sites, also verify interpolated text/price nodes are non-empty before initializing. Never block the whole variation on optional elements (like add-to-cart, reviews, wishlist, or bundles) that may be absent on some target pages; guard every section helper independently (`if (!el) return;`).
+   - **SPA / Hash-Router Lifecycle & Cleanup**: Keep one route watcher (`hashchange`, `popstate`, patched `history.pushState`/`replaceState`) active across the SPA and evaluate `handleLocationChanges()` on initial load (using skeleton's `waitForElementAsync` with an `isInitializing` guard and post-`await` route check). On leaving target routes, stop observers/listeners, remove injected `.ab-*` nodes and `--card`/`--show`/body classes, and delete `window[page_initials]`. For radio/accordion cards, keep native CTAs/modals untouched, toggle a `--show` class, persist selection in `sessionStorage` with a default fallback, and guard synced HTML with a `WeakMap` to prevent observer loops.
+   - **Convert Goals & Tailwind Selectors**: Centralize JS conversion IDs in a top-level `GOALS` map (`window._conv_q.push(["triggerConversion", String(goal.id)])`). For shared Control/Variation click goals in Convert, scope selectors to the target section container and escape Tailwind characters (`\:` and `\/`, e.g., `.md\:w-1\/3`).
    - **Keep code clean and readable**: Place SVGs, image URLs, and static content arrays in top-level `ASSETS` / `DATA` objects using `/* HTML */` template literals. Reuse `skeleton/variation/default/index.js` helpers (`q`, `qq`, `waitForElementAsync`, `waitForElement`, `debounce`, `mutationObserverFunction`), break `updateLayout()` into small, single-purpose helpers (or per-section `waitForElementAsync(...).then(...).catch(() => {})` blocks) with shallow nesting, early returns, and idempotent guards (`dataset` flags or `.ab-*` existence checks).
    - **Prefer `insertAdjacentHTML` & `insertAdjacentElement`**:
      - When creating and injecting new HTML/components, prioritize `targetEl.insertAdjacentHTML(..., /* HTML */ \`...\`)` (with `.map(...).join("")` for lists) over chained `document.createElement(...)` + `innerHTML` + `appendChild(...)`.
@@ -86,6 +89,6 @@ Edit `<variation>/index.js` and `<variation>/style.scss` (relying on the running
    - Test across multiple real page types (standard PDP, customization/no-ATC PDP, `0`-review PDP, discounted PDP, `1–2` size PDP, disabled-size PDP, bundle PDP) on both desktop and mobile viewports.
    - Verify visual spacing, typography, clickable triggers (reviews scroll, modals/drawers, variant switches, expandable toggles), and that external drawers/modals remain visually unaffected.
 3. **Final steps**:
-   - Do **not** run `npm run cli build`, `git commit`, or `git push` unless explicitly instructed by the user.
+   - Do **not** run `npm run cli build`, `git commit`, or `git push` unless explicitly instructed by the user. Before committing/pushing an existing `build/` folder, confirm it was built after the latest `index.js` and `style.scss` edits.
 4. **Learn & evolve this skill**:
    - Whenever a test introduces a new reusable approach, functionality, QA safeguard, or edge-case fix, update this `SKILL.md` (confirming with the user before committing/pushing) so every A/B test turns into lasting experience for future tests.

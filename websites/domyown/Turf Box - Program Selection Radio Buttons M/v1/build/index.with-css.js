@@ -570,31 +570,16 @@ body#mobile.AB-TURF-BOX-PROGRAM-SELECTION
     const card = target.closest(`.${CARD_CLASS}`);
     if (!card) return;
 
-    const viewDetailsBtn = target.closest(".ab-view-details");
-    if (viewDetailsBtn) {
-      event.preventDefault();
-      event.stopPropagation();
-      selectCard(card, true);
-      triggerGoal(GOALS.radio_clicks);
-      return;
-    }
-
     const nativeDetailsTrigger = getNativeDetailsTrigger(card);
     if (nativeDetailsTrigger && nativeDetailsTrigger.contains(target)) {
       return;
     }
 
-    if (target.closest(".ab-radio")) {
-      event.preventDefault();
-      if (!card.classList.contains(SHOW_CLASS)) {
-        selectCard(card, true);
-      }
-      triggerGoal(GOALS.radio_clicks);
-      return;
-    }
-
     if (!card.classList.contains(SHOW_CLASS)) {
       event.preventDefault();
+      if (target.closest(".ab-view-details")) {
+        event.stopPropagation();
+      }
       selectCard(card, true);
       triggerGoal(GOALS.radio_clicks);
     }
