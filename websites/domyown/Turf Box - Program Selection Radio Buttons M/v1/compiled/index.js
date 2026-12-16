@@ -17,10 +17,7 @@
 
     const GOALS = {
         radio_clicks: {
-            id: 1111111111,
-        },
-        view_program_details_clicks: {
-            id: 2222222222,
+            id: 100164699,
         },
     };
 
@@ -275,13 +272,12 @@
             event.preventDefault();
             event.stopPropagation();
             selectCard(card, true);
-            triggerGoal(GOALS.view_program_details_clicks);
+            triggerGoal(GOALS.radio_clicks);
             return;
         }
 
         const nativeDetailsTrigger = getNativeDetailsTrigger(card);
         if (nativeDetailsTrigger && nativeDetailsTrigger.contains(target)) {
-            triggerGoal(GOALS.radio_clicks);
             return;
         }
 
