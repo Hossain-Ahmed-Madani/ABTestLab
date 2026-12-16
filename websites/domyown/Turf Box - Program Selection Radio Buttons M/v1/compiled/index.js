@@ -42,6 +42,7 @@
     let offersObserver = null;
     let debouncedSync = null;
     let boundOffersEl = null;
+    let syncedPriceMap = new WeakMap();
 
     function q(s, o) {
         return o ? s.querySelector(o) : document.querySelector(s);
@@ -174,9 +175,10 @@
         if (!summaryPriceEl || !nativePriceEl) return;
 
         const nextHtml = nativePriceEl.innerHTML;
-        if (summaryPriceEl.innerHTML !== nextHtml) {
+        if (syncedPriceMap.get(card) !== nextHtml && summaryPriceEl.innerHTML !== nextHtml) {
             summaryPriceEl.innerHTML = nextHtml;
         }
+        syncedPriceMap.set(card, nextHtml);
     }
 
     function enhanceCard(card) {
@@ -283,6 +285,15 @@
             return;
         }
 
+        if (target.closest(".ab-radio")) {
+            event.preventDefault();
+            if (!card.classList.contains(SHOW_CLASS)) {
+                selectCard(card, true);
+            }
+            triggerGoal(GOALS.radio_clicks);
+            return;
+        }
+
         if (!card.classList.contains(SHOW_CLASS)) {
             event.preventDefault();
             selectCard(card, true);
@@ -374,6 +385,7 @@
 
     function cleanupTest() {
         isInitializing = false;
+        syncedPriceMap = new WeakMap();
         stopOffersObserver();
         removeOffersEventListeners();
         cleanupDOM();
@@ -384,7 +396,7 @@
         if (!isTargetRoute()) return false;
         const bodyEl = q(`body#mobile:not(.${page_initials}):not(.${page_initials}--v${test_variation})`);
         const cards = getPlanCards();
-        const cardsReady = cards.length > 0 && cards.every((card) => getCardTitleEl(card) && getCardPriceRowEl(card));
+        const cardsReady = cards.length > 0 && cards.every((card) => getCardTitleText(card).length > 0 && getCardPriceRowEl(card));
         return !!(bodyEl && cardsReady);
     }
 
