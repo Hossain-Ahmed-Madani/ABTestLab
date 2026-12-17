@@ -131,9 +131,9 @@
   min-width: 0;
   margin: 0;
   padding: 0;
-  font-family: inherit;
+  font-family: soehne-secondary;
   font-size: 26px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 32px;
   color: #262228;
 }
@@ -1801,7 +1801,7 @@
   const TEST_CONFIG = {
     page_initials: "AB-TEST001-ITERATION",
     test_variation: 1,
-    test_version: 0.0002,
+    test_version: 0.0003,
   };
 
   const { page_initials, test_variation, test_version } = TEST_CONFIG;

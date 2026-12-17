@@ -1,12 +1,8 @@
 (async () => {
     const TEST_CONFIG = {
-        client: "Netzproduzenten",
-        project: "Trigema",
-        site_url: "https://www.trigema.de",
-        test_name: "Test001 [Trigema] - PDP - Visual Complexity of the PDP",
         page_initials: "AB-TEST001-ITERATION",
         test_variation: 1,
-        test_version: 0.0002,
+        test_version: 0.0003,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
