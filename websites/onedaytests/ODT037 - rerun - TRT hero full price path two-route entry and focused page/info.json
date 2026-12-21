@@ -1,0 +1,13 @@
+{
+  "id": "1797867440957_6294_ODT037___rerun___TRT_hero_full_price_path_two_route_entry_and_focused_page",
+  "name": "ODT037 - rerun - TRT hero full price path two-route entry and focused page",
+  "type": "A/B",
+  "website": "onedaytests",
+  "variations": [
+    "control",
+    "v1"
+  ],
+  "createdAt": "2026-12-21T15:37:20.957Z",
+  "createdAtReadable": "12/21/2026, 9:37:20 PM",
+  "lastUpdated": "2026-12-21T15:37:21.139Z"
+}
