@@ -2,7 +2,7 @@
 
 (async () => {
     const TEST_CONFIG = {
-        page_initials: "AB-ODT039",
+        page_initials: "AB-ODT039-RERUN",
         test_variation: 1,
         test_version: 0.0005,
     };
