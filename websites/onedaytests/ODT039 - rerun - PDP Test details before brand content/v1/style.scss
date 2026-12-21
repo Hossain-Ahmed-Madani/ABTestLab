@@ -30,20 +30,27 @@
         padding-bottom: 40px !important;
     }
 
-    .custom-liquid--container:has(#biomarkers_anchor) .rich-text--container {
+    .custom-liquid--container:has(#biomarkers_anchor) .rich-text--container,
+    .ab-full-width-card {
         padding-left: 0;
         padding-right: 0;
+        max-width: none;
+
+        .funky_list li {
+            margin: 0;
+            padding: 64px 16px 56px;
+        }
     }
 
     .shopify-section:has(.glider-contain) > .tiles-section {
-        padding-top: 0 !important;
+        padding-top: 56px !important;
     }
 
     .rich-text--container {
         margin-top: 56px;
     }
 
-    .ab-ultimateHealthyWomen-section {
+    .ab-overview-section {
         .rich-text--container > div {
             padding: 56px 16px;
         }
@@ -73,6 +80,12 @@
         }
     }
 
+    .ab-health-dashboard-section {
+        .rte > h3:first-child {
+            margin-top: 0;
+        }
+    }
+
     .ab-right-for-you li {
         margin: 0;
         padding: 64px 16px 56px;
@@ -84,25 +97,7 @@
         line-height: 35px;
         letter-spacing: 0px;
         text-transform: uppercase;
-
         margin-bottom: 12px;
-    }
-
-    .ab-home-kit-vs-clinic h2 {
-        font-size: 27px;
-        line-height: 35px;
-        margin-bottom: 24px;
-    }
-
-    .ab-home-kit-vs-clinic p {
-        font-size: 17px;
-        line-height: 24px;
-        margin-top: 0;
-        margin-bottom: 12px;
-    }
-
-    .ab-home-kit-vs-clinic p:last-child {
-        margin-bottom: 0;
     }
 
     .ab-right-for-you p.ab-right-for-you-subtitle {
@@ -150,7 +145,8 @@
         }
     }
 
-    .custom-html--container, .custom-liquid--container {
+    .custom-html--container,
+    .custom-liquid--container {
         margin-top: 56px;
     }
 
@@ -170,7 +166,7 @@
             padding-right: 0;
         }
 
-        .ab-ultimateHealthyWomen-section {
+        .ab-overview-section {
             .rich-text--container > div {
                 padding: 56px 16px;
             }
@@ -181,14 +177,6 @@
             font-size: 32px;
             line-height: 40px;
             margin-bottom: 8px;
-        }
-
-        .ab-home-kit-vs-clinic h2 {
-            font-weight: 700;
-            font-size: 32px;
-            line-height: 40px;
-            letter-spacing: 0px;
-            margin-bottom: 24px;
         }
 
         .ab-right-for-you-card-list {
@@ -224,11 +212,12 @@
         }
     }
 
-    // BIO MAKERS ACCORDION
+    // BIOMARKERS ACCORDION
     .ab-biomarkers {
-        // display: none;
+        scroll-margin-top: 120px;
+
         .rich-text--container {
-            margin-top: 0;
+            margin-top: 56px;
             padding: 0;
         }
 
@@ -297,20 +286,16 @@
 
         .item button[aria-expanded="true"]::after {
             transform: rotate(45deg);
-            // margin-top: 6px;
         }
 
         .panel {
             color: #444;
             font-size: 16px;
             line-height: 24px;
-
             padding: 0 16px;
-
             display: flex;
             flex-direction: column;
             gap: 16px;
-
             height: 0;
             max-height: 0;
             overflow: hidden;
@@ -320,16 +305,14 @@
 
         .panel:not([hidden]) {
             height: 100%;
-            max-height: 1000px; /* Set a reasonable upper limit */
-        }
-
-        .panel:not([hidden]) {
+            max-height: 1000px;
             margin-bottom: 16px;
         }
 
         .panel em {
             display: block;
         }
+
         .panel ul {
             list-style: none;
             margin: 0;
@@ -338,18 +321,20 @@
             flex-direction: column;
             gap: 4px;
         }
+
         .panel li {
-            // color: #046e82;
             margin: 0;
             display: flex;
             justify-content: flex-start;
             align-items: center;
             gap: 8px;
         }
+
         .panel li::before {
             content: "";
             width: 4px;
             height: 4px;
+            flex-shrink: 0;
             border-radius: 50%;
             background-color: #046e82;
         }
@@ -385,7 +370,8 @@
         .ab-biomarkers {
             .ab-container {
                 max-width: 1360px;
-                margin: 0 25px 24px;
+                width: calc(100% - 50px);
+                margin: 0 auto 24px;
             }
 
             h2 {
@@ -394,14 +380,7 @@
             }
 
             .item button {
-                // padding: 16px 0;
-                // font-size: 20px;
-                // line-height: 30px;
                 letter-spacing: 0px;
-            }
-
-            .panel:not([hidden]) {
-                // margin-bottom: 20px;
             }
         }
     }

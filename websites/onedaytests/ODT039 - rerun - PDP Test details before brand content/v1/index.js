@@ -1,14 +1,14 @@
-// https://onedaytests.com/products/ultimate-healthy-woman-blood-test
+// https://onedaytests.com/products/ultimate-longevity-blood-test
 
 (async () => {
     const TEST_CONFIG = {
         client: "Converted",
         project: "One Day Tests",
         site_url: "https://onedaytests.com",
-        test_name: "ODT039 - PDP: Test details before brand content",
+        test_name: "ODT039 - rerun - PDP Test details before brand content",
         page_initials: "AB-ODT039-RERUN",
         test_variation: 1,
-        test_version: 0.0005,
+        test_version: 0.0001,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
@@ -17,7 +17,7 @@
         {
             title: "Full Blood Count",
             description:
-                "This part of the panel checks overall health by measuring red and white blood cells, <a href='/pages/haemoglobin-hgb-description-and-reference-ranges' title='Haemoglobin'>haemoglobin</a>, haematocrit, and <a href='/pages/platelets-plt-description-and-reference-ranges' title='Platelets'>platelets</a> to detect conditions like aenemia, infections, and blood disorders.",
+                "This part of the panel checks overall health by measuring red and white blood cells, <a href='/pages/haemoglobin-hgb-description-and-reference-ranges' title='Haemoglobin'>haemoglobin</a>, haematocrit, and <a href='/pages/platelets-plt-description-and-reference-ranges' title='Platelets'>platelets</a> to detect conditions like anaemia, infections, and blood disorders.",
             items: [
                 ["White Blood Cell Count (WBC)", "/pages/white-blood-cell-count-wbc-description-and-reference-ranges"],
                 ["Red Blood Cell Count (RBC)", "/pages/red-blood-cell-count-rbc-description-and-reference-ranges"],
@@ -27,49 +27,69 @@
                 ["Mean Corpuscular Haemoglobin (MCH)", "/pages/mean-corpuscular-haemoglobin-mch-description-and-reference-ranges"],
                 ["Mean Corpuscular Haemoglobin Concentration (MCHC)", "/pages/mean-corpuscular-haemoglobin-concentration-mchc-description-and-reference-ranges"],
                 ["Red Cell Distribution Width (RDW)", "/pages/red-cell-distribution-width-rdw-description-and-reference-ranges"],
-                ["Platelets* (PLT)", "/pages/platelets-plt-description-and-reference-ranges"],
-                ["Mean Platelet Volume* (MPV)", "/pages/mean-platelet-volume-mpv-description-and-reference-ranges"],
-                ["Lymphocytes* (LYM)", "/pages/lymphocytes-lym-description-and-reference-ranges"],
-                ["Monocytes* (MON)", "/pages/monocytes-mon-description-and-reference-ranges"],
-                ["Neutrophils* (NEU)", "/pages/neutrophils-neu-description-and-reference-ranges"],
-                ["Eosinophils* (EOS)", "/pages/eosinophils-eos-description-and-reference-ranges"],
-                ["Basophils* (BAS)", "/pages/basophils-bas-description-and-reference-ranges"],
+                ["Platelets (PLT)", "/pages/platelets-plt-description-and-reference-ranges"],
+                ["Mean Platelet Volume (MPV)", "/pages/mean-platelet-volume-mpv-description-and-reference-ranges"],
+                ["Lymphocytes (LYM)", "/pages/lymphocytes-lym-description-and-reference-ranges"],
+                ["Monocytes (MON)", "/pages/monocytes-mon-description-and-reference-ranges"],
+                ["Neutrophils (NEU)", "/pages/neutrophils-neu-description-and-reference-ranges"],
+                ["Eosinophils (EOS)", "/pages/eosinophils-eos-description-and-reference-ranges"],
+                ["Basophils (BAS)", "/pages/basophils-bas-description-and-reference-ranges"],
             ],
         },
         {
-            title: "Immunoglobulins",
+            title: "Thyroid Function and Antibodies",
             description:
-                "Biomarker to assess immune function and help detect <a href='/pages/immunoglobulin-a-iga-description-and-reference-ranges' title='IgA'>IgA</a> deficiency or immune-related conditions.",
-            items: [["Total IgA", ""]],
-        },
-        {
-            title: "Thyroid Function",
-            description: `A thyroid function part of this blood test that checks levels of <a href="/pages/triiodothyronine-t3-description-and-reference-ranges" title="Triiodothyronine">triiodothyronine</a> (<a href="/pages/triiodothyronine-t3-description-and-reference-ranges" title="T3">T3</a>), <a href="/pages/thyroxine-t4-description-and-reference-ranges" title="Thyroxine">thyroxine</a> (<a href="/pages/thyroxine-t4-description-and-reference-ranges" title="T4">T4</a>), and thyroid-stimulating hormone (<a href="/pages/thyroid-stimulating-hormone-tsh-description-and-reference-ranges" title="TSH">TSH</a>) to diagnose thyroid disorders like hypothyroidism or hyperthyroidism.`,
+                "A thyroid function part of this blood test that checks levels of <a href='/pages/triiodothyronine-t3-description-and-reference-ranges' title='Triiodothyronine'>triiodothyronine</a> (<a href='/pages/triiodothyronine-t3-description-and-reference-ranges' title='T3'>T3</a>), <a href='/pages/thyroxine-t4-description-and-reference-ranges' title='Thyroxine'>thyroxine</a> (<a href='/pages/thyroxine-t4-description-and-reference-ranges' title='T4'>T4</a>), and thyroid-stimulating hormone (<a href='/pages/thyroid-stimulating-hormone-tsh-description-and-reference-ranges' title='TSH'>TSH</a>), as well as antibodies, to diagnose thyroid disorders like hypothyroidism or hyperthyroidism.",
             items: [
                 ["Unbound thyroxine (Free T4)", ""],
                 ["Unbound triiodothyronine (Free T3)", ""],
                 ["Thyroid Stimulating Hormone (TSH)", "/pages/thyroid-stimulating-hormone-tsh-description-and-reference-ranges"],
+                ["Thyroglobulin antibodies (TG Ab)", "/pages/thyroglobulin-tga-description-and-reference-ranges"],
+                ["Thyroid peroxidase antibodies (TPO Ab)", "/pages/thyroid-peroxidase-description-and-reference-ranges"],
             ],
         },
         {
-            title: "Micronutrients And Vitamins",
-            description: "Here we measure essential vitamins and minerals to detect deficiencies that can impact energy, immunity, and overall health.",
+            title: "Micronutrients and Vitamins",
+            description: "Here we measure a range of vitamins and minerals to detect deficiencies that can impact energy, immunity, and overall health.",
             items: [
-                ["Vitamin B12", "/pages/vitamin-b12-description-and-reference-ranges"],
-                ["Folate serum", ""],
+                ["Active Vitamin B12", "/pages/vitamin-b12-description-and-reference-ranges"],
+                ["Total Vitamin B12", ""],
+                ["Vitamin D", "/pages/vitamin-d-description-and-reference-ranges"],
+                ["Vitamin B9 (Folate serum)", "/pages/vitamin-b9-folate-description-and-reference-ranges"],
                 ["Ferritin", "/pages/ferritin-description-and-reference-ranges"],
                 ["Iron", "/pages/iron-description-and-reference-ranges"],
                 ["Transferrin", ""],
-                ["TIBC Calculation", "/pages/total-iron-binding-capacity-tibc-description-and-reference-ranges"],
+                ["Zinc", ""],
+                ["Total Iron Binding Capacity (TIBC)", "/pages/total-iron-binding-capacity-tibc-description-and-reference-ranges"],
             ],
         },
         {
-            title: "Female Hormones",
-            description: "This measures levels of key female hormones to assess hormonal balance and diagnose conditions related to fertility, metabolism, stress, and more.",
+            title: "Amino Acids",
+            description: "This vital amino acid assesses the risk of heart disease, stroke, B12, and folate deficiencies.",
+            items: [["Homocysteine", ""]],
+        },
+        {
+            title: "Diabetes",
+            description: "This measures your average blood sugar levels over the past 2-3 months to help diagnose and monitor diabetes or pre-diabetes.",
+            items: [["HbA1c", "/pages/haemoglobin-a1c-hba1c-description-and-reference-ranges"]],
+        },
+        {
+            title: "Hormones",
+            description:
+                "The backbone of the test - this measures levels of key hormones to assess hormonal balance and diagnose conditions related to fertility, metabolism, stress, and more.",
             items: [
                 ["Oestradiol/estrogen", "/pages/oestradiol-description-and-reference-ranges"],
                 ["Luteinizing Hormone (LH)", "/pages/luteinising-hormone-lh-description-and-reference-ranges"],
                 ["Follicle Stimulating Hormone (FSH)", "/pages/follicle-stimulating-hormone-fsh-description-and-reference-ranges"],
+                ["Sex Hormone Binding Globulin (SHBG)", "/pages/sex-hormone-binding-globulin-shbg-description-and-reference-ranges"],
+                ["Total Testosterone", "/pages/testosterone-description-and-reference-ranges"],
+                ["Free Testosterone", "/pages/free-testosterone-description-and-reference-ranges"],
+                ["Testosterone to Free Testosterone Ratio", ""],
+                ["Testosterone to Cortisol Ratio", "/pages/testosterone-to-cortisol-ratio-description-and-reference-ranges"],
+                ["Prolactin", "/pages/prolactin-description-and-reference-ranges"],
+                ["Cortisol", "/pages/cortisol-description-and-reference-ranges"],
+                ["Free Androgen Index (FAI)", "/pages/free-androgen-index-fai-description-and-reference-ranges"],
+                ["DHEA Sulphate", ""],
             ],
         },
         {
@@ -84,20 +104,21 @@
         },
         {
             title: "Liver Function",
-            description: "This measures enzymes, proteins, and bilirubin levels to assess liver health and detect conditions like hepatitis, liver damage, or inflammation.",
+            description:
+                "This measures enzymes, proteins, and <a href='/pages/bilirubin-description-and-reference-ranges' title='Bilirubin'>bilirubin</a> levels to assess liver health and detect conditions like hepatitis, liver damage, or inflammation.",
             items: [
                 ["Globulin calculation", "/pages/globulin-description-and-reference-ranges"],
                 ["Albumin", "/pages/albumin-description-and-reference-ranges"],
                 ["Total protein", "/pages/total-protein-description-and-reference-ranges"],
-                ["Bilirubin", ""],
-                ["Alanine AminoTransferase (ALT)", "/pages/alt-description-and-reference-ranges"],
-                ["Gamma-Glutamyl Transferase (GGT)", ""],
+                ["Total Bilirubin", ""],
+                ["Alanine Aminotransferase (ALT)", "/pages/alt-description-and-reference-ranges"],
+                ["Gamma-Glutamyl Transferase (GGT)", "/pages/ggt-description-and-reference-ranges"],
                 ["Alkaline Phosphatase (ALP)", "/pages/alp-description-and-reference-ranges"],
                 ["Aspartate Aminotransferase (AST)", "/pages/ast-description-and-reference-ranges"],
             ],
         },
         {
-            title: "Cholesterol",
+            title: "Basic Cholesterol",
             description: "Also known as a lipid panel, this measures key markers to assess heart disease risk and monitor cardiovascular health.",
             items: [
                 ["LDL cholesterol", "/pages/low-density-lipoprotein-hdl-description-and-reference-ranges"],
@@ -109,29 +130,55 @@
             ],
         },
         {
+            title: "Advanced Cholesterol",
+            description: "Together with the basic lipid function above we also measure the ultimate Apos/Lipos for a complete picture of your cholesterol status.",
+            items: [
+                ["Apolipoprotein A1 (Apo A)", ""],
+                ["Apolipoprotein B (Apo B)", ""],
+                ["Apo B to Apo A1 Ratio", ""],
+                ["Lipoprotein (a) (Lipo A)", ""],
+            ],
+        },
+        {
             title: "Inflammation",
             description:
-                "Training hard? This marker is for your performance, as well as detection and monitoring inflammation in the body caused by infections, autoimmune disorders, or chronic diseases",
-            items: [["C-Reactive protein", ""]],
+                "Training hard? These are the markers for your performance, as well as detection and monitoring inflammation in the body caused by infections, autoimmune disorders, or chronic diseases.",
+            items: [
+                ["C-Reactive protein", ""],
+                ["Creatine Kinase (CK)", "/pages/ck-description-and-reference-ranges"],
+            ],
         },
         {
-            title: "Electrolytes",
+            title: "Advanced Electrolytes",
             description: "This assesses hydration, muscle function, nerve signaling, and overall electrolyte balance.",
-            items: [["Magnesium", "/pages/magnesium-description-and-reference-ranges"]],
-        },
-        {
-            title: "Upgrade",
-            notes: [
-                'Not enough biomarkers? Check out the <a href="https://onedaytests.com/products/ultimate-performance">Ultimate Performance Blood Test</a>, for an even more comprehensive body check up.',
+            items: [
+                ["Magnesium", "/pages/magnesium-description-and-reference-ranges"],
+                ["Potassium", "/pages/potassium-description-and-reference-ranges"],
+                ["Total Calcium", "/pages/calcium-description-and-reference-ranges"],
+                ["Corrected Calcium", ""],
+                ["Sodium", "/pages/sodium-description-and-reference-ranges"],
+                ["Chloride", ""],
             ],
         },
         {
-            title: "Home Kit Exclusions *",
+            title: "Immunoglobulins",
+            description:
+                "Biomarker to assess immune function and help detect <a href='/pages/immunoglobulin-a-iga-description-and-reference-ranges' title='IgA'>IgA</a> deficiency or immune-related conditions.",
+            items: [["Total IgA", ""]],
+        },
+        {
+            title: "You Should Also Consider Adding",
             notes: [
-                "Less common Full Blood Count Markers (marked with * symbol) are not reported in Capillary/Home kit samples due to their instability. If you are undergoing a particular FBC investigation and need these specific markers for your GP, we advise you to come to one of our clinics for a venous sample. We routinely report these markers in venous samples.",
-                "Platelets Count (PLT) in home kits is usually reported, providing the blood has no clots.",
+                'If your investigation covers nutrition and supplementation, then you can add the <a href="/products/ultimate-omega-3-and-6-fatty-acids-blood-test" title="Omega 3 and Omega 6 Fatty Acids Investigation blood test">Omega 3 and 6 Fatty Acids</a> investigation to this test. This is frequently added to this test.',
             ],
         },
+    ];
+
+    const RIGHT_FOR_YOU_CARDS = [
+        "Get our most detailed health check - 74 biomarkers in one test",
+        "Understand heart health risk, including advanced markers like ApoB",
+        "Check a full hormone profile, for men and women",
+        "Track how training, diet or lifestyle changes affect your health",
     ];
 
     async function waitForElementAsync(predicate, timeout = 20000, frequency = 150) {
@@ -166,27 +213,35 @@
         return o ? [...s.querySelectorAll(o)] : [...document.querySelectorAll(s)];
     }
 
+    function findSectionByHeading(headingSelector, text) {
+        return qq(".shopify-section").find((section) => {
+            const heading = q(section, headingSelector);
+            return heading && heading.textContent.trim().toUpperCase() === text.toUpperCase();
+        });
+    }
+
     function getLinkLayout([label, href]) {
         return `<li>${href ? `<a href="${href}">${label}</a>` : `<p>${label}</p>`}</li>`;
     }
 
-    function getBioMakersLayout() {
+    function getBiomarkersLayout() {
         return /* HTML */ `
             <section id="ab_biomarkers" class="ab-section ab-biomarkers">
                 <div class="rich-text--container rich-text-full-width rich-text-block">
                     <div class="ab-container">
-                        <h2 id="title"><span>48</span> Biomarkers in 10 Groups</h2>
+                        <h2 id="title"><span>74</span> Biomarkers in 13 Groups</h2>
                         <div id="accordion">
                             ${DATA.map(
-                                ({ title, description, items = [], notes = [] }, idx) => /* HTML */ `
+                                ({ title, description, items = [], notes = [] }) => /* HTML */ `
                                     <div class="item">
                                         <button type="button" aria-expanded="false">${title}${items.length ? ` (${items.length})` : ""}</button>
                                         <div class="panel" hidden>
-                                            ${description ? `<em>${description}</em>` : ""} ${items.length ? `<ul>${items.map(getLinkLayout).join("")}</ul>` : ""}
+                                            ${description ? `<em>${description}</em>` : ""}
+                                            ${items.length ? `<ul>${items.map(getLinkLayout).join("")}</ul>` : ""}
                                             ${notes.map((n) => `<p>${n}</p>`).join("")}
                                         </div>
                                     </div>
-                                `,
+                                `
                             ).join("")}
                         </div>
                     </div>
@@ -195,7 +250,7 @@
         `;
     }
 
-    function getIsThisTestRightForYourLayout() {
+    function getIsThisTestRightForYouLayout() {
         return /* HTML */ `
             <section class="ab-section ab-right-for-you">
                 <div class="rich-text--container rich-text-full-width rich-text-block rich-text-alignment-left">
@@ -206,18 +261,13 @@
                                     <h4>IS THIS TEST RIGHT <br /><span style="color: #BD3332;">FOR YOU</span>?</h4>
                                     <p class="ab-right-for-you-subtitle">This test is a good fit if you want to:</p>
                                     <div class="ab-right-for-you-card-list">
-                                        <div class="ab-right-for-you-card">
-                                            <p>Get a comprehensive annual health check</p>
-                                        </div>
-                                        <div class="ab-right-for-you-card">
-                                            <p>Understand heart health risk factors like cholesterol</p>
-                                        </div>
-                                        <div class="ab-right-for-you-card">
-                                            <p>Make sure your diet is giving you the right vitamins and minerals</p>
-                                        </div>
-                                        <div class="ab-right-for-you-card">
-                                            <p>Check your hormones, including reproductive health or menopause status</p>
-                                        </div>
+                                        ${RIGHT_FOR_YOU_CARDS.map(
+                                            (text) => /* HTML */ `
+                                                <div class="ab-right-for-you-card">
+                                                    <p>${text}</p>
+                                                </div>
+                                            `
+                                        ).join("")}
                                     </div>
                                 </li>
                             </ol>
@@ -228,114 +278,128 @@
         `;
     }
 
-    function getHomeKitVSClinicLayout() {
-        return /* HTML */ `
-            <div class="rich-text--container rich-text-full-width ab-home-kit-vs-clinic">
-                <div class="metafield-rich_text_field">
-                    <h2>HOME KIT <span style="color: rgb(189, 51, 50);">VS</span> CLINIC</h2>
-                    <p>
-                        We recommend a clinic visit for this test, rather than finger prick, as this is a large panel and requires more blood than most panels. It is available as a home
-                        kit, however, if you don't bleed very well from your fingers, it will be a struggle.&nbsp;
-                    </p>
-                    <p>
-                        We have clinics nationwide and it takes 15 minutes, you can book a slot below. We recommend you come to the clinic for this test if possible. If not - please
-                        follow the instructions carefully (and warm your hands up!).
-                    </p>
-                    <p>There are also some minor exclusions that apply to the Full Blood Count in the home kit version of this test, please see below.</p>
-                </div>
-            </div>
-        `;
-    }
-
-    function getUltimateHealthyWomenBloodTestInnerLayout() {
+    function getOverviewInnerLayout() {
         return /* HTML */ `
             <p>
-                Get more than just a routine check-up with our comprehensive women's blood panel. It covers <b>48 key biomarkers</b> to assess your hormones, nutrition, heart health and
-                overall wellness.
+                Longevity starts with knowing your numbers. This is our most extensive health check, covering <b>74 biomarkers in 13 groups</b> - from your hormones and heart health
+                to organ function, inflammation and nutrition - so you can look after your long-term health, not just how you feel today.
             </p>
             <p>
-                Gain clarity on <b>cardiovascular risk factors</b> like cholesterol, check that your liver and kidneys are working at their best, and assess your vitamin and mineral
-                levels to identify any nutritional shortfalls. You'll also get information on your reproductive health, menopause status and thyroid function - all tied to energy, mood
-                and vitality.
+                Go beyond a standard cholesterol test with advanced heart markers such as <b>ApoB and Lipoprotein (a)</b>. See how your liver, kidneys and thyroid are working, and
+                check your vitamin, mineral and blood sugar (HbA1c) levels - all in one test.
             </p>
             <p>
-                Enjoy <b>fast, accurate results from our UK-based lab,</b> plus easy tracking in our <b>free online Health Dashboard.</b> This test is an ideal annual health review -
+                Some of these biomarkers are delicate and must reach the lab quickly, so this test is <b>clinic only</b>. Your sample goes from our own clinics straight to our own
+                UK-based laboratory, with results usually in <b>1-2 working days</b>, explained in your <b>free online Health Dashboard</b>. Ideal for regular health monitoring -
                 check out our subscription plans to see how you could save.
             </p>
-            <p>Stop guessing - start knowing.</p>
+            <p>Know where you stand - and track it over time.</p>
         `;
     }
 
-    function hideSections() {
-        // Hide ->  48 BIOMAKERS, WHY HAVE THE TEST?, WHY HAVE THE ULTIMATE HEALTHY WOMAN BLOOD TEST?, IS THIS TEST RIGHT FOR YOU?, IS THE ULTIMATE HEALTHY WOMAN BLOOD TEST RIGHT FOR YOU?
-        const sectionInfo = [
-            {
-                container: ".rich-text--container",
-                heading: "h3",
-                text: "48 BIOMARKERS",
-            },
-            {
-                container: ".shopify-section",
-                heading: "h2",
-                text: "WHY HAVE THE TEST?",
-            },
-            {
-                container: ".shopify-section",
-                heading: "h4",
-                text: "WHY HAVE THE ULTIMATE HEALTHY WOMAN BLOOD TEST?",
-            },
-            {
-                container: ".slideshow",
-                heading: "h2",
-                text: "IS THIS TEST RIGHT FOR YOU?",
-            },
-            {
-                container: ".rich-text--container",
-                heading: "h4",
-                text: "IS THE ULTIMATE HEALTHY WOMAN BLOOD TEST RIGHT FOR YOU?",
-            },
-        ];
+    function updateBiomarkersAnchor() {
+        const anchorLink = q("a[href='#biomarkers_anchor']");
+        if (anchorLink) {
+            anchorLink.href = "#ab_biomarkers";
+        }
+    }
 
-        sectionInfo.forEach(({ container, heading, text }) => {
-            qq(container)
-                .find((item) => q(item, heading) && q(item, heading).textContent.trim() === text)
-                .classList.add("ab-hidden");
+    function updateOverviewSection() {
+        const overviewSection = findSectionByHeading("h2", "ULTIMATE LONGEVITY BLOOD TEST OVERVIEW");
+        if (!overviewSection) return;
+
+        overviewSection.classList.add("ab-overview-section");
+        const contentField = q(overviewSection, ".metafield-rich_text_field");
+        if (contentField) {
+            contentField.innerHTML = getOverviewInnerLayout();
+        }
+
+        if (!q("#ab_biomarkers")) {
+            overviewSection.insertAdjacentHTML("afterend", getBiomarkersLayout());
+        }
+    }
+
+    function replaceLegacyTextAndBiomarkers() {
+        const legacyTextContainer = qq(".custom-liquid--section .rich-text--container").find(
+            (container) => q(container, "#biomarkers_anchor") || (q(container, "h2") && q(container, "h2").textContent.trim().toUpperCase() === "ULTIMATE LONGEVITY BLOOD TEST")
+        );
+        if (!legacyTextContainer) return;
+
+        if (!q(".ab-right-for-you")) {
+            legacyTextContainer.insertAdjacentHTML("beforebegin", getIsThisTestRightForYouLayout());
+        }
+        legacyTextContainer.classList.add("ab-hidden");
+
+        const customLiquidContainer = legacyTextContainer.parentElement;
+        if (!customLiquidContainer) return;
+
+        qq(customLiquidContainer, ":scope > .rich-text--container").forEach((container) => {
+            if (container === legacyTextContainer) return;
+            container.classList.remove("rich-text-wide");
+            container.classList.add("rich-text-full-width", "ab-full-width-card");
         });
     }
 
-    function clickFunction() {
-        // EXPAND / COLLAPSE
+    function relocateShareYourStoryAndDashboard() {
+        const gpViewSection = findSectionByHeading("h2", "DR. ADAM STATEN - GP VIEW AND RED FLAG SYMPTOMS");
+        const shareYourStorySection = q(".shopify-section:has(.glider-contain)");
+        if (!gpViewSection || !shareYourStorySection) return;
+
+        gpViewSection.insertAdjacentElement("afterend", shareYourStorySection);
+
+        const rte = q(gpViewSection, ".rte");
+        const dashboardHeading = rte && qq(rte, "h3").find((h) => h.textContent.trim() === "Your Results and Health Dashboard");
+        if (!dashboardHeading || q(".ab-health-dashboard-section")) return;
+
+        const existingBox = q(gpViewSection, "[class^='odt-rich-text-box-']");
+        const boxClass = existingBox ? existingBox.className : "ab-health-dashboard-box";
+
+        shareYourStorySection.insertAdjacentHTML(
+            "afterend",
+            /* HTML */ `
+                <div class="shopify-section ab-health-dashboard-section">
+                    <section class="rich-text--container rich-text-full-width" style="padding-block: clamp(0px, 0vw, 0px) clamp(0px, 0vw, 0px);">
+                        <div class="${boxClass}">
+                            <div class="rte"></div>
+                        </div>
+                    </section>
+                </div>
+            `
+        );
+
+        const dashboardRte = q(".ab-health-dashboard-section .rte");
+        if (!dashboardRte) return;
+
+        const nodesToMove = [];
+        let cursor = dashboardHeading;
+        while (cursor) {
+            const next = cursor.nextElementSibling;
+            nodesToMove.push(cursor);
+            cursor = next;
+        }
+        nodesToMove.forEach((node) => dashboardRte.appendChild(node));
+    }
+
+    function initAccordionEvents() {
         const accordion = q(".ab-biomarkers #accordion");
+        if (!accordion || accordion.dataset.abBound === "true") return;
+        accordion.dataset.abBound = "true";
+
         accordion.addEventListener("click", ({ target }) => {
             const btn = target.closest("button");
             if (!btn) return;
             const open = btn.getAttribute("aria-expanded") === "true";
-            btn.setAttribute("aria-expanded", !open);
+            btn.setAttribute("aria-expanded", String(!open));
             btn.nextElementSibling.hidden = open;
         });
     }
 
-    function updateSections() {
-        q("a[href='#biomarkers_anchor']").href = "#ab_biomarkers";
-
-        const ultimateHealthyWomenElement = qq(".shopify-section").find((item) => q(item, "h2") && q(item, "h2").textContent.trim() === "ULTIMATE HEALTHY WOMAN BLOOD TEST OVERVIEW");
-
-        // 48 BIOMARKERS IN 10 GROUPS +  IS THIS TEST RIGHT FOR YOU?
-        ultimateHealthyWomenElement.insertAdjacentHTML("beforebegin", getBioMakersLayout() + getIsThisTestRightForYourLayout());
-
-        // ULTIMATE HEALTHY WOMAN BLOOD TEST OVERVIEW
-        ultimateHealthyWomenElement.classList.add("ab-ultimateHealthyWomen-section");
-        q(ultimateHealthyWomenElement, ".metafield-rich_text_field").innerHTML = getUltimateHealthyWomenBloodTestInnerLayout();
-
-        // HOME KIT VS CLINIC
-        ultimateHealthyWomenElement.insertAdjacentHTML("afterend", getHomeKitVSClinicLayout());
-
-        // Relocate -> SHARE YOUR STORY
-        const quickAndAccurateResultsElement = qq(".shopify-section ").find(
-            (item) => q(item, "h2") && q(item, "h2").textContent.trim() === "QUICK AND ACCURATE RESULTS DIRECT FROM A LABORATORY.",
-        );
-        const shareYourStoryElement = q(".shopify-section:has(.glider-contain)");
-        quickAndAccurateResultsElement.insertAdjacentElement("afterend", shareYourStoryElement);
+    function updateLayout() {
+        updateBiomarkersAnchor();
+        updateOverviewSection();
+        replaceLegacyTextAndBiomarkers();
+        relocateShareYourStoryAndDashboard();
+        initAccordionEvents();
     }
 
     function init() {
@@ -343,23 +407,13 @@
         q("body").classList.add(page_initials, `${page_initials}--v${test_variation}`, `${page_initials}--version:${test_version}`);
         window[page_initials] = true;
 
-        updateSections();
-        hideSections();
-        clickFunction();
+        updateLayout();
     }
 
     function checkForItems() {
         return !!(
             q(`body:not(.${page_initials}):not(.${page_initials}--v${test_variation})`) &&
-            q("a[href='#biomarkers_anchor']") &&
-            q(".shopify-section:has(.glider-contain)") &&
-            qq(".shopify-section").filter((item) => q(item, "h2") && q(item, "h2").textContent.trim() === "ULTIMATE HEALTHY WOMAN BLOOD TEST OVERVIEW").length > 0 &&
-            qq(".shopify-section").filter((item) => q(item, "h2") && q(item, "h2").textContent.trim() === "QUICK AND ACCURATE RESULTS DIRECT FROM A LABORATORY.").length > 0 &&
-            qq(".shopify-section").filter((item) => q(item, "h2") && q(item, "h2").textContent.trim() === "WHY HAVE THE TEST?").length > 0 &&
-            qq(".shopify-section").filter((item) => q(item, "h4") && q(item, "h4").textContent.trim() === "WHY HAVE THE ULTIMATE HEALTHY WOMAN BLOOD TEST?").length > 0 &&
-            qq(".rich-text--container").filter((item) => q(item, "h3") && q(item, "h3").textContent.trim() === "48 BIOMARKERS").length > 0 &&
-            qq(".slideshow").filter((item) => q(item, "h2") && q(item, "h2").textContent.trim() === "IS THIS TEST RIGHT FOR YOU?").length > 0 &&
-            qq(".rich-text--container").filter((item) => q(item, "h4") && q(item, "h4").textContent.trim() === "IS THE ULTIMATE HEALTHY WOMAN BLOOD TEST RIGHT FOR YOU?").length > 0
+            findSectionByHeading("h2", "ULTIMATE LONGEVITY BLOOD TEST OVERVIEW")
         );
     }
 

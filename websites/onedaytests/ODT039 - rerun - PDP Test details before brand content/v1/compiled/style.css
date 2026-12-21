@@ -11,29 +11,36 @@
 .AB-ODT039-RERUN .tiles-section:has(.trustpilot-widget) {
   padding-bottom: 40px !important;
 }
-.AB-ODT039-RERUN .custom-liquid--container:has(#biomarkers_anchor) .rich-text--container {
+.AB-ODT039-RERUN .custom-liquid--container:has(#biomarkers_anchor) .rich-text--container,
+.AB-ODT039-RERUN .ab-full-width-card {
   padding-left: 0;
   padding-right: 0;
+  max-width: none;
+}
+.AB-ODT039-RERUN .custom-liquid--container:has(#biomarkers_anchor) .rich-text--container .funky_list li,
+.AB-ODT039-RERUN .ab-full-width-card .funky_list li {
+  margin: 0;
+  padding: 64px 16px 56px;
 }
 .AB-ODT039-RERUN .shopify-section:has(.glider-contain) > .tiles-section {
-  padding-top: 0 !important;
+  padding-top: 56px !important;
 }
 .AB-ODT039-RERUN .rich-text--container {
   margin-top: 56px;
 }
-.AB-ODT039-RERUN .ab-ultimateHealthyWomen-section .rich-text--container > div {
+.AB-ODT039-RERUN .ab-overview-section .rich-text--container > div {
   padding: 56px 16px;
 }
-.AB-ODT039-RERUN .ab-ultimateHealthyWomen-section .metafield-rich_text_field {
+.AB-ODT039-RERUN .ab-overview-section .metafield-rich_text_field {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-.AB-ODT039-RERUN .ab-ultimateHealthyWomen-section h2 {
+.AB-ODT039-RERUN .ab-overview-section h2 {
   margin-top: 0;
   margin-bottom: 24px;
 }
-.AB-ODT039-RERUN .ab-ultimateHealthyWomen-section p {
+.AB-ODT039-RERUN .ab-overview-section p {
   margin: 0;
   font-weight: 400;
   font-size: 17px;
@@ -41,8 +48,11 @@
   letter-spacing: 0px;
   color: #222222;
 }
-.AB-ODT039-RERUN .ab-ultimateHealthyWomen-section b {
+.AB-ODT039-RERUN .ab-overview-section b {
   font-weight: 800;
+}
+.AB-ODT039-RERUN .ab-health-dashboard-section .rte > h3:first-child {
+  margin-top: 0;
 }
 .AB-ODT039-RERUN .ab-right-for-you li {
   margin: 0;
@@ -55,20 +65,6 @@
   letter-spacing: 0px;
   text-transform: uppercase;
   margin-bottom: 12px;
-}
-.AB-ODT039-RERUN .ab-home-kit-vs-clinic h2 {
-  font-size: 27px;
-  line-height: 35px;
-  margin-bottom: 24px;
-}
-.AB-ODT039-RERUN .ab-home-kit-vs-clinic p {
-  font-size: 17px;
-  line-height: 24px;
-  margin-top: 0;
-  margin-bottom: 12px;
-}
-.AB-ODT039-RERUN .ab-home-kit-vs-clinic p:last-child {
-  margin-bottom: 0;
 }
 .AB-ODT039-RERUN .ab-right-for-you p.ab-right-for-you-subtitle {
   margin-bottom: 24px;
@@ -110,7 +106,8 @@
   letter-spacing: 0px;
   color: #222222;
 }
-.AB-ODT039-RERUN .custom-html--container, .AB-ODT039-RERUN .custom-liquid--container {
+.AB-ODT039-RERUN .custom-html--container,
+.AB-ODT039-RERUN .custom-liquid--container {
   margin-top: 56px;
 }
 @media screen and (min-width: 768px) {
@@ -126,7 +123,7 @@
     padding-left: 0;
     padding-right: 0;
   }
-  .AB-ODT039-RERUN .ab-ultimateHealthyWomen-section .rich-text--container > div {
+  .AB-ODT039-RERUN .ab-overview-section .rich-text--container > div {
     padding: 56px 16px;
   }
   .AB-ODT039-RERUN .ab-right-for-you h4 {
@@ -134,13 +131,6 @@
     font-size: 32px;
     line-height: 40px;
     margin-bottom: 8px;
-  }
-  .AB-ODT039-RERUN .ab-home-kit-vs-clinic h2 {
-    font-weight: 700;
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: 0px;
-    margin-bottom: 24px;
   }
   .AB-ODT039-RERUN .ab-right-for-you-card-list {
     flex-direction: row;
@@ -171,8 +161,11 @@
     line-height: 24px;
   }
 }
+.AB-ODT039-RERUN .ab-biomarkers {
+  scroll-margin-top: 120px;
+}
 .AB-ODT039-RERUN .ab-biomarkers .rich-text--container {
-  margin-top: 0;
+  margin-top: 56px;
   padding: 0;
 }
 .AB-ODT039-RERUN .ab-biomarkers .ab-container {
@@ -249,9 +242,7 @@
 }
 .AB-ODT039-RERUN .ab-biomarkers .panel:not([hidden]) {
   height: 100%;
-  max-height: 1000px; /* Set a reasonable upper limit */
-}
-.AB-ODT039-RERUN .ab-biomarkers .panel:not([hidden]) {
+  max-height: 1000px;
   margin-bottom: 16px;
 }
 .AB-ODT039-RERUN .ab-biomarkers .panel em {
@@ -276,6 +267,7 @@
   content: "";
   width: 4px;
   height: 4px;
+  flex-shrink: 0;
   border-radius: 50%;
   background-color: #046e82;
 }
@@ -301,7 +293,8 @@
 @media screen and (min-width: 1024px) {
   .AB-ODT039-RERUN .ab-biomarkers .ab-container {
     max-width: 1360px;
-    margin: 0 25px 24px;
+    width: calc(100% - 50px);
+    margin: 0 auto 24px;
   }
   .AB-ODT039-RERUN .ab-biomarkers h2 {
     margin: 0;

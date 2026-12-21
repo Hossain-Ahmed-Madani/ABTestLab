@@ -5,7 +5,7 @@ Objective: this is a rerun of the previous experiment but on the new PDP and wit
 url: https://onedaytests.com/products/ultimate-longevity-blood-test
 goals: app revenue, add to cart, cart visits, scroll depth: 25%, 50%
 
-Please use the old design but insert the new data and order:
+Please use the old design (https://www.figma.com/design/mnZNCGlHKh0hu37n9rAomj/OTD?node-id=3287-4546&p=f&t=GJM4SD7wYhATVv0N-0) but insert the new data and order: 
 
 NEW SECTION ORDER (below the buy box)
 
