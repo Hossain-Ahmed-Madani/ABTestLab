@@ -289,17 +289,33 @@
     const cards = getPlanCards();
     if (!cards.length || !targetCard) return;
 
+    const radioEl = persist ? q(targetCard, ".ab-radio") || targetCard : null;
+    const prevTop = radioEl ? radioEl.getBoundingClientRect().top : null;
+
     cards.forEach((card) => {
       const isSelected = card === targetCard;
       card.classList.toggle(SHOW_CLASS, isSelected);
-      const radioEl = q(card, ".ab-radio");
-      if (radioEl) {
-        radioEl.setAttribute("aria-checked", isSelected ? "true" : "false");
+      const cardRadioEl = q(card, ".ab-radio");
+      if (cardRadioEl) {
+        cardRadioEl.setAttribute("aria-checked", isSelected ? "true" : "false");
       }
     });
 
     if (persist) {
       saveSelection(targetCard);
+      if (radioEl && typeof prevTop === "number") {
+        const targetTop = Math.max(16, prevTop);
+        const nextTop = radioEl.getBoundingClientRect().top;
+        const delta = nextTop - targetTop;
+        if (Math.abs(delta) > 1) {
+          const nextScrollY = Math.max(0, window.scrollY + delta);
+          try {
+            window.scrollTo({ top: nextScrollY, behavior: "instant" });
+          } catch (error) {
+            window.scrollTo(0, nextScrollY);
+          }
+        }
+      }
     }
   }
 

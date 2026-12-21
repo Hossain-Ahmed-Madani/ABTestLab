@@ -10,6 +10,8 @@ body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION
 }
 body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION--card.most-popular-box {
   padding: 0 8px 10px;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease;
 }
 body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION--card.most-popular-box > div:first-child {
   padding: 4px 0;
@@ -117,6 +119,9 @@ body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION
 }
 body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION--card.AB-TURF-BOX-PROGRAM-SELECTION--show .ab-radio__dot {
   display: block;
+}
+body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION--card.AB-TURF-BOX-PROGRAM-SELECTION--show.most-popular-box {
+  border-color: #3b9438;
 }
 body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION--card.AB-TURF-BOX-PROGRAM-SELECTION--show:not(.most-popular-box) > .border-2.bg-white {
   border-color: #3b9438;

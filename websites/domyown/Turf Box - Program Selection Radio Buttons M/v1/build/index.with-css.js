@@ -22,6 +22,8 @@ body#mobile.AB-TURF-BOX-PROGRAM-SELECTION
   #offers
   .AB-TURF-BOX-PROGRAM-SELECTION--card.most-popular-box {
   padding: 0 8px 10px;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease;
 }
 body#mobile.AB-TURF-BOX-PROGRAM-SELECTION
   #offers
@@ -203,6 +205,11 @@ body#mobile.AB-TURF-BOX-PROGRAM-SELECTION
   .AB-TURF-BOX-PROGRAM-SELECTION--card.AB-TURF-BOX-PROGRAM-SELECTION--show
   .ab-radio__dot {
   display: block;
+}
+body#mobile.AB-TURF-BOX-PROGRAM-SELECTION
+  #offers
+  .AB-TURF-BOX-PROGRAM-SELECTION--card.AB-TURF-BOX-PROGRAM-SELECTION--show.most-popular-box {
+  border-color: #3b9438;
 }
 body#mobile.AB-TURF-BOX-PROGRAM-SELECTION
   #offers
@@ -522,17 +529,33 @@ body#mobile.AB-TURF-BOX-PROGRAM-SELECTION
     const cards = getPlanCards();
     if (!cards.length || !targetCard) return;
 
+    const radioEl = persist ? q(targetCard, ".ab-radio") || targetCard : null;
+    const prevTop = radioEl ? radioEl.getBoundingClientRect().top : null;
+
     cards.forEach((card) => {
       const isSelected = card === targetCard;
       card.classList.toggle(SHOW_CLASS, isSelected);
-      const radioEl = q(card, ".ab-radio");
-      if (radioEl) {
-        radioEl.setAttribute("aria-checked", isSelected ? "true" : "false");
+      const cardRadioEl = q(card, ".ab-radio");
+      if (cardRadioEl) {
+        cardRadioEl.setAttribute("aria-checked", isSelected ? "true" : "false");
       }
     });
 
     if (persist) {
       saveSelection(targetCard);
+      if (radioEl && typeof prevTop === "number") {
+        const targetTop = Math.max(16, prevTop);
+        const nextTop = radioEl.getBoundingClientRect().top;
+        const delta = nextTop - targetTop;
+        if (Math.abs(delta) > 1) {
+          const nextScrollY = Math.max(0, window.scrollY + delta);
+          try {
+            window.scrollTo({ top: nextScrollY, behavior: "instant" });
+          } catch (error) {
+            window.scrollTo(0, nextScrollY);
+          }
+        }
+      }
     }
   }
 

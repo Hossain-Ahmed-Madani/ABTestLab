@@ -27,6 +27,8 @@ body#mobile.AB-TURF-BOX-PROGRAM-SELECTION {
 
             &.most-popular-box {
                 padding: 0 8px 10px;
+                border: 2px solid transparent;
+                transition: border-color 0.15s ease;
 
                 > div:first-child {
                     padding: 4px 0;
@@ -157,6 +159,10 @@ body#mobile.AB-TURF-BOX-PROGRAM-SELECTION {
 
                 .ab-radio__dot {
                     display: block;
+                }
+
+                &.most-popular-box {
+                    border-color: #3b9438;
                 }
 
                 &:not(.most-popular-box) > .border-2.bg-white {
