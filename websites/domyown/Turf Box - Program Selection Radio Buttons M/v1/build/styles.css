@@ -2,14 +2,14 @@ body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION
     width: 100%;
     max-width: 100%;
     flex: 0 0 100%;
-    padding: 0 8px;
-    margin-bottom: 10px;
+    padding: 0 8px !important;
+    margin: 0 0 10px !important;
 }
 body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION--card:last-child {
-    margin-bottom: 0;
+    margin-bottom: 0 !important;
 }
 body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION--card.most-popular-box {
-    padding: 0 8px 10px;
+    padding: 0 8px 10px !important;
     border: 2px solid transparent;
     transition: border-color 0.15s ease;
 }
@@ -19,12 +19,12 @@ body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION
     line-height: 24px;
     color: #333333;
 }
-body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION--card:not(.most-popular-box) > div:first-child:empty {
-    display: none;
+body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION--card:not(.most-popular-box) > div:first-child {
+    display: none !important;
 }
 body#mobile.AB-TURF-BOX-PROGRAM-SELECTION #offers .AB-TURF-BOX-PROGRAM-SELECTION--card > .border-2.bg-white {
     width: 100%;
-    margin: 0;
+    margin: 0 !important;
     border: 2px solid #ebebeb;
     transition: border-color 0.15s ease;
 }

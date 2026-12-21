@@ -6,7 +6,7 @@
         test_name: "Turf Box - Program Selection Radio Buttons [M]",
         page_initials: "AB-TURF-BOX-PROGRAM-SELECTION",
         test_variation: 1,
-        test_version: 0.0001,
+        test_version: 0.0003,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
