@@ -1,0 +1,13 @@
+{
+  "id": "1797850638539_8200_ODT039___rerun___PDP_Test_details_before_brand_content",
+  "name": "ODT039 - rerun - PDP Test details before brand content",
+  "type": "A/B",
+  "website": "onedaytests",
+  "variations": [
+    "control",
+    "v1"
+  ],
+  "createdAt": "2026-12-21T10:57:18.539Z",
+  "createdAtReadable": "12/21/2026, 4:57:18 PM",
+  "lastUpdated": "2026-12-21T10:57:18.641Z"
+}
