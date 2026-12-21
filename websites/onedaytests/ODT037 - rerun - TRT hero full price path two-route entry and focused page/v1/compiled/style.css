@@ -414,6 +414,15 @@
   display: none;
 }
 
+.ab-odt-037 .ODT037-hero__trustpilot {
+  width: 100%;
+  min-height: 28px;
+}
+
+.ab-odt-037 .ODT037-hero__trustpilot .trustpilot-widget {
+  min-height: 28px;
+}
+
 @media screen and (min-width: 1024px) {
   .ab-odt-037 .ODT037-hero {
     display: block;

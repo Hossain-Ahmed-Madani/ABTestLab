@@ -126,6 +126,12 @@
         const links = content.ctas.map((c) => `<a class="ODT037-hero__cta ODT037-hero__cta--${c.type}" href="${c.href}">${c.text}</a>`).join("");
         return `<div class="ODT037-hero__ctas">${links}</div>`;
     };
+    const getTrustpilotHTML = () => `
+        <div class="ODT037-hero__trustpilot">
+            <div class="trustpilot-widget" data-locale="en-GB" data-template-id="5406e65db0d04a09e042d5fc" data-businessunit-id="6408a96ee44f16602bb4dbf0" data-style-height="28px" data-style-width="100%" data-token="f70cb868-e9ac-492b-91a7-97e853161e10">
+                <a href="https://uk.trustpilot.com/review/onedaytests.com" target="_blank" rel="noopener">Trustpilot</a>
+            </div>
+        </div>`;
     const getTrustHTML = () => {
         const items = content.trust
             .map((t) => {
@@ -137,6 +143,7 @@
         <div class="ODT037-hero__trust">
             <div class="ODT037-hero__trust-divider" aria-hidden="true"></div>
             <ul class="ODT037-hero__trust-list">${items}</ul>
+            ${getTrustpilotHTML()}
         </div>`;
     };
     const getNamesHTML = () => {
@@ -185,9 +192,39 @@
 		});
 	};
 	
+    const initTrustpilot = () => {
+        const widget = document.querySelector(".ODT037-hero__trustpilot .trustpilot-widget");
+        if (!widget) return;
+
+        const loadWidget = () => {
+            if (!widget.querySelector("iframe") && window.Trustpilot && typeof window.Trustpilot.loadFromElement === "function") {
+                window.Trustpilot.loadFromElement(widget, true);
+            }
+        };
+
+        if (window.Trustpilot && typeof window.Trustpilot.loadFromElement === "function") {
+            loadWidget();
+            return;
+        }
+
+        if (!document.querySelector('script[src*="tp.widget.bootstrap.min.js"]')) {
+            const script = document.createElement("script");
+            script.src = "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
+            script.async = true;
+            document.head.appendChild(script);
+        }
+
+        waitForElem(
+            () => !!(window.Trustpilot && typeof window.Trustpilot.loadFromElement === "function"),
+            loadWidget,
+            1e4,
+        );
+    };
+
     const init = () => {
         if (!renderHero()) return;
 		hideContent();
+        initTrustpilot();
         bindEvents(document.querySelector(".ODT037-hero"));
     };
     waitForElem(
