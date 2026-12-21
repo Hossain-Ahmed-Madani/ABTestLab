@@ -7,8 +7,8 @@ goals: app revenue, add to cart, cart visits, scroll depth: 25%, 50%
 
 Test shell : https://app.convert.com/accounts/10018141/projects/10018430/experiences/100151601/summary
 
-Control: https://onedaytests.com/products/ultimate-healthy-woman-blood-test?_conv_eforce=100151601.1001243167&utm_campaign=qa009
-Variation: https://onedaytests.com/products/ultimate-healthy-woman-blood-test?_conv_eforce=100151601.1001243168&utm_campaign=qa009
+Control: https://onedaytests.com/products/ultimate-longevity-blood-test?_conv_eforce=100151601.1001243167&utm_campaign=qa009
+Variation: https://onedaytests.com/products/ultimate-longevity-blood-test?_conv_eforce=100151601.1001243168&utm_campaign=qa009
 
 Please use the old design (https://www.figma.com/design/mnZNCGlHKh0hu37n9rAomj/OTD?node-id=3287-4546&p=f&t=GJM4SD7wYhATVv0N-0) but insert the new data and order: 
 
