@@ -37,7 +37,7 @@
             { desktop: "UKAS-accredited lab", mobile: "UKAS lab" },
             { desktop: "GPhC pharmacy" },
             { desktop: "Endocrinologist-led" },
-            { desktop: "Trustpilot widget" },
+            // { desktop: "Trustpilot widget" },
         ],
 
         clinicians: [

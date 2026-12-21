@@ -436,6 +436,7 @@
         font-weight: 400;
         color: #4d4d4d;
     }
+    // .ab-odt-037 .ODT037-hero__trust ,
     .ab-odt-037 .ODT037-hero__names {
         display: none;
     }
@@ -550,12 +551,14 @@
         min-width: max-content;
         display: flex;
         align-items: center;
+        justify-content: center;
         gap: 8px;
         font-family: "Nunito Sans", sans-serif;
         font-weight: 400;
         line-height: 26px;
         color: #1d1d1d;
         white-space: nowrap;
+
     }
     .ab-odt-037 .ODT037-hero__trust-item svg {
         display: block;

@@ -599,6 +599,7 @@
     min-width: max-content;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     font-family: "Nunito Sans", sans-serif;
     font-weight: 400;

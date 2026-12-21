@@ -3,7 +3,7 @@
         testName: "ODT037",
         pageInitials: "ab-odt-037",
         testVariation: 1,
-		testVersion: 0.0002
+		testVersion: 0.0003
     };
     const content = {
         title: "Find out if you qualify for TRT.",
@@ -41,7 +41,7 @@
             { desktop: "UKAS-accredited lab", mobile: "UKAS lab" },
             { desktop: "GPhC pharmacy" },
             { desktop: "Endocrinologist-led" },
-            { desktop: "Trustpilot widget" },
+            // { desktop: "Trustpilot widget" },
         ],
 
         clinicians: [
