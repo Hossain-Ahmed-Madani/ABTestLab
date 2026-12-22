@@ -15,6 +15,10 @@ goals: same as in the previous test
 also remove "from diagnosis to plan..." section
 
 
+Test shell: https://app.convert.com/accounts/10018141/projects/10018430/experiences/100151506/summary
+
+Control: https://onedaytests.com/pages/trt-plan?_conv_eforce=100151506.1001242960&utm_campaign=qa009
+Variation: https://onedaytests.com/pages/trt-plan?_conv_eforce=100151506.1001242961&utm_campaign=qa009
 
 URL Targeting:
 
