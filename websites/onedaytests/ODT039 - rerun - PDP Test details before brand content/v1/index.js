@@ -8,7 +8,7 @@
         test_name: "ODT039 - rerun - PDP Test details before brand content",
         page_initials: "AB-ODT039-RERUN",
         test_variation: 1,
-        test_version: 0.0001,
+        test_version: 0.0002,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
@@ -281,16 +281,16 @@
     function getOverviewInnerLayout() {
         return /* HTML */ `
             <p>
-                Longevity starts with knowing your numbers. This is our most extensive health check, covering <b>74 biomarkers in 13 groups</b> - from your hormones and heart health
-                to organ function, inflammation and nutrition - so you can look after your long-term health, not just how you feel today.
+                Longevity starts with knowing your numbers. This is our most extensive health check, covering <b>74 biomarkers</b> in 13 groups - from your <b>hormones</b> and
+                <b>heart health</b> to <b>organ function</b>, <b>inflammation</b> and <b>nutrition</b> - so you can look after your long-term health, not just how you feel today.
             </p>
             <p>
-                Go beyond a standard cholesterol test with advanced heart markers such as <b>ApoB and Lipoprotein (a)</b>. See how your liver, kidneys and thyroid are working, and
+                Go beyond a standard cholesterol test with <b>advanced heart markers</b> such as ApoB and Lipoprotein (a). See how your liver, kidneys and thyroid are working, and
                 check your vitamin, mineral and blood sugar (HbA1c) levels - all in one test.
             </p>
             <p>
-                Some of these biomarkers are delicate and must reach the lab quickly, so this test is <b>clinic only</b>. Your sample goes from our own clinics straight to our own
-                UK-based laboratory, with results usually in <b>1-2 working days</b>, explained in your <b>free online Health Dashboard</b>. Ideal for regular health monitoring -
+                Some of these biomarkers are delicate and must reach the lab quickly, so this test is <b>clinic only</b>. Your sample goes from <b>our own clinics</b> straight to <b>our own
+                UK-based laboratory,</b> with results usually in <b>1-2 working days</b>, explained in your <b>free online Health Dashboard</b>. Ideal for regular health monitoring -
                 check out our subscription plans to see how you could save.
             </p>
             <p>Know where you stand - and track it over time.</p>
