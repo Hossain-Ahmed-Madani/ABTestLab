@@ -107,10 +107,10 @@
         const guestLine = loggedIn
             ? ""
             : /* HTML */ `
-                  <p class="${BLOCK_CLASS}__subtext">
-                      <a class="${BLOCK_CLASS}__link" href="${LINKS.register}">Join today</a> for 200 bonus points, or <a class="${BLOCK_CLASS}__link" href="${LINKS.login}">sign in</a>.
-                  </p>
-              `;
+                <p class="${BLOCK_CLASS}__subtext">
+                    <a class="${BLOCK_CLASS}__link" href="${LINKS.register}">Join today</a> for 200 bonus points, or <a class="${BLOCK_CLASS}__link" href="${LINKS.login}">sign in</a>.
+                </p>
+            `;
 
         return /* HTML */ `
             <div class="${BLOCK_CLASS} ${BLOCK_CLASS}--${variantModifier}" data-points="${points}" data-logged-in="${loggedIn}">
@@ -172,7 +172,6 @@
     }
 
     function updateLayout() {
-        console.log("update layout....")
         updateFlyoutLayout();
         updateCartPageLayout();
     }
@@ -195,7 +194,6 @@
         if (window[page_initials] === true) return;
         q("body").classList.add(page_initials, `${page_initials}--v${test_variation}`, `${page_initials}--version:${test_version}`);
         window[page_initials] = true;
-
         updateLayout();
         mutationObserverFunction();
     }
