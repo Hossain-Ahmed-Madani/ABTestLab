@@ -1,0 +1,13 @@
+{
+  "id": "1798029888644_5164_Cart___Show_Estimated_Points_Earned_in_the_Cart_DTM",
+  "name": "Cart - Show Estimated Points Earned in the Cart DTM",
+  "type": "A/B",
+  "website": "brecks",
+  "variations": [
+    "control",
+    "v1"
+  ],
+  "createdAt": "2026-12-23T12:44:48.644Z",
+  "createdAtReadable": "12/23/2026, 6:44:48 PM",
+  "lastUpdated": "2026-12-23T12:44:48.814Z"
+}
