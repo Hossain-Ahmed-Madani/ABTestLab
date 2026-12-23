@@ -8,7 +8,7 @@
         test_name: "ODT039 - rerun - PDP Test details before brand content",
         page_initials: "AB-ODT039-RERUN",
         test_variation: 1,
-        test_version: 0.0002,
+        test_version: 0.0003,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
