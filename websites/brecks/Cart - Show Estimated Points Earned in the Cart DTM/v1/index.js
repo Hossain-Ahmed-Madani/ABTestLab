@@ -11,6 +11,12 @@
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
 
+    const BLOCK_CLASS = "ab-estimated-points";
+    const LINKS = {
+        register: "/account/register",
+        login: "/account/login",
+    };
+
     async function waitForElementAsync(predicate, timeout = 20000, frequency = 150) {
         const startTime = Date.now();
 
@@ -55,93 +61,155 @@
         };
     }
 
-    function isSafari() {
-        const userAgent = navigator.userAgent;
-        return /Safari/.test(userAgent) && !/Chrome/.test(userAgent);
-    }
-
-    function isTouchEnabled() {
-        return "ontouchstart" in window || navigator.maxTouchPoints > 0 || navigator.msMaxTouchPoints > 0;
-    }
-
     function isLoggedIn() {
-        // check login
-        /* 
-        control elements  -> not logged in
-        <a class="header__icon-with-label-touch header__icon-with-label-touch--account" href="/account" aria-label="Go to the account page" data-account-link="">
-        <div class="header__icon-with-label-touch-icon"><span class="icon icon-header-account " style="--icon-width: 26px; --icon-height: 26px;">
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.992 2.664a4.71 4.71 0 0 1 2.447.685 5.035 5.035 0 0 1 1.795 1.88c.432.781.661 1.668.665 2.572a5.373 5.373 0 0 1-.644 2.579 5.05 5.05 0 0 1-1.673 1.826.552.552 0 0 0-.131.083 4.72 4.72 0 0 1-2.428.683 4.721 4.721 0 0 1-2.457-.686 5.046 5.046 0 0 1-1.801-1.887 5.37 5.37 0 0 1-.007-5.156 5.037 5.037 0 0 1 1.79-1.886 4.71 4.71 0 0 1 2.444-.693zm2.87 10.716a5.778 5.778 0 0 1-2.837.757 5.776 5.776 0 0 1-2.874-.762 8.657 8.657 0 0 0-4.094 3.21 9.386 9.386 0 0 0-1.65 5.333c0 .321-.247.582-.552.582-.306 0-.553-.26-.553-.582 0-2.163.652-4.27 1.861-6.019a9.826 9.826 0 0 1 3.898-3.32 6.272 6.272 0 0 1-1.252-1.596 6.593 6.593 0 0 1-.814-3.165v-.002A6.582 6.582 0 0 1 6.8 4.66a6.174 6.174 0 0 1 2.194-2.31 5.774 5.774 0 0 1 2.997-.85 5.773 5.773 0 0 1 2.999.84 6.17 6.17 0 0 1 2.2 2.303c.53.958.81 2.045.814 3.154a6.584 6.584 0 0 1-.789 3.16 6.27 6.27 0 0 1-1.265 1.628 9.824 9.824 0 0 1 3.887 3.314 10.593 10.593 0 0 1 1.861 6.019c0 .321-.247.582-.553.582-.305 0-.553-.26-.553-.582a9.387 9.387 0 0 0-1.65-5.333 8.656 8.656 0 0 0-4.08-3.205z" fill="currentColor" stroke="currentColor" stroke-width=".19"></path></svg>
-    </span>
-    </div>
+        const accountLabel = q(".header__icon-with-label-touch--account .header__icon-with-label-touch-label");
+        if (accountLabel) {
+            const labelText = accountLabel.textContent.trim().toLowerCase();
+            if (labelText === "account") return true;
+            if (labelText === "log in") return false;
+        }
 
-        <div class="header__icon-with-label-touch-label">Log in</div>
-        </a>
-            
-
-    control elements  -> user logged 
-        <a class="header__icon-with-label-touch header__icon-with-label-touch--account" href="/account" aria-label="Go to the account page" data-account-link="">
-        <div class="header__icon-with-label-touch-icon"><span class="icon icon-header-account " style="--icon-width: 26px; --icon-height: 26px;">
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.992 2.664a4.71 4.71 0 0 1 2.447.685 5.035 5.035 0 0 1 1.795 1.88c.432.781.661 1.668.665 2.572a5.373 5.373 0 0 1-.644 2.579 5.05 5.05 0 0 1-1.673 1.826.552.552 0 0 0-.131.083 4.72 4.72 0 0 1-2.428.683 4.721 4.721 0 0 1-2.457-.686 5.046 5.046 0 0 1-1.801-1.887 5.37 5.37 0 0 1-.007-5.156 5.037 5.037 0 0 1 1.79-1.886 4.71 4.71 0 0 1 2.444-.693zm2.87 10.716a5.778 5.778 0 0 1-2.837.757 5.776 5.776 0 0 1-2.874-.762 8.657 8.657 0 0 0-4.094 3.21 9.386 9.386 0 0 0-1.65 5.333c0 .321-.247.582-.552.582-.306 0-.553-.26-.553-.582 0-2.163.652-4.27 1.861-6.019a9.826 9.826 0 0 1 3.898-3.32 6.272 6.272 0 0 1-1.252-1.596 6.593 6.593 0 0 1-.814-3.165v-.002A6.582 6.582 0 0 1 6.8 4.66a6.174 6.174 0 0 1 2.194-2.31 5.774 5.774 0 0 1 2.997-.85 5.773 5.773 0 0 1 2.999.84 6.17 6.17 0 0 1 2.2 2.303c.53.958.81 2.045.814 3.154a6.584 6.584 0 0 1-.789 3.16 6.27 6.27 0 0 1-1.265 1.628 9.824 9.824 0 0 1 3.887 3.314 10.593 10.593 0 0 1 1.861 6.019c0 .321-.247.582-.553.582-.305 0-.553-.26-.553-.582a9.387 9.387 0 0 0-1.65-5.333 8.656 8.656 0 0 0-4.08-3.205z" fill="currentColor" stroke="currentColor" stroke-width=".19"></path></svg>
-    </span>
-    </div>
-
-        <div class="header__icon-with-label-touch-label">Account</div>
-        </a>
-        */
+        return Boolean(window.ShopifyAnalytics?.meta?.page?.customerId || window.__st?.cid);
     }
 
-    function getSubtotal() {
-        //
+    function parseCurrency(text) {
+        if (!text) return NaN;
+        const cleaned = text.replace(/,/g, "");
+        const match = cleaned.match(/\$?\s*(\d+(?:\.\d+)?)/);
+        return match ? parseFloat(match[1]) : NaN;
     }
 
-    function getTotalPoints()  {
-        // q('.quick-cart__footer-subtotal)
+    function getCleanPriceText(el) {
+        if (!el) return "";
+        const clone = el.cloneNode(true);
+        qq(clone, "s, del, .textred").forEach((node) => node.remove());
+        return clone.textContent.trim();
     }
 
-    function getHTMLLayout() {
-        return /* HTML */ ``;
+    function getFlyoutSubtotal() {
+        const priceEl = q(".quick-cart__footer .quick-cart__footer-subtotal .ff-product-price");
+        return parseCurrency(getCleanPriceText(priceEl));
     }
 
-    let subtotal = null
+    function getCartPageSubtotal() {
+        const priceEls = qq(".cart__footer-inner > .cart__footer-subtotal .ff-product-price");
+        const targetEl = priceEls[priceEls.length - 1];
+        return parseCurrency(getCleanPriceText(targetEl));
+    }
+
+    function getTotalPoints(subtotal) {
+        if (!Number.isFinite(subtotal) || subtotal <= 0) return 0;
+        const cents = Math.round(subtotal * 100);
+        return Math.round((cents * 5) / 100);
+    }
+
+    function getHTMLLayout(points, loggedIn, variantModifier) {
+        const guestLine = loggedIn
+            ? ""
+            : /* HTML */ `
+                  <p class="${BLOCK_CLASS}__subtext">
+                      <a class="${BLOCK_CLASS}__link" href="${LINKS.register}">Join today</a> for 200 bonus points, or <a class="${BLOCK_CLASS}__link" href="${LINKS.login}">sign in</a>.
+                  </p>
+              `;
+
+        return /* HTML */ `
+            <div class="${BLOCK_CLASS} ${BLOCK_CLASS}--${variantModifier}" data-points="${points}" data-logged-in="${loggedIn}">
+                <p class="${BLOCK_CLASS}__text">Earn an estimated <span class="${BLOCK_CLASS}__value">${points}</span> points on this order.</p>
+                ${guestLine}
+            </div>
+        `;
+    }
+
+    function syncPointsBlock(container, anchorEl, position, subtotal, variantModifier) {
+        if (!container || !anchorEl) return;
+
+        const existingBlocks = qq(container, `.${BLOCK_CLASS}`);
+        if (!Number.isFinite(subtotal) || subtotal <= 0) {
+            existingBlocks.forEach((el) => el.remove());
+            return;
+        }
+
+        const points = getTotalPoints(subtotal);
+        const loggedIn = isLoggedIn();
+
+        if (existingBlocks.length > 1) {
+            existingBlocks.slice(1).forEach((el) => el.remove());
+        }
+
+        const existing = existingBlocks[0];
+        if (existing) {
+            if (existing.dataset.points === String(points) && existing.dataset.loggedIn === String(loggedIn)) {
+                return;
+            }
+            existing.remove();
+        }
+
+        anchorEl.insertAdjacentHTML(position, getHTMLLayout(points, loggedIn, variantModifier));
+    }
+
+    function updateFlyoutLayout() {
+        const footer = q(".quick-cart__footer");
+        if (!footer) return;
+
+        const discountForm = q(footer, ".custom-discount-form");
+        const subtotalRow = q(footer, ".quick-cart__footer-subtotal");
+        const anchorEl = discountForm || subtotalRow;
+        const position = discountForm ? "afterend" : "beforebegin";
+
+        syncPointsBlock(footer, anchorEl, position, getFlyoutSubtotal(), "flyout");
+    }
+
+    function updateCartPageLayout() {
+        const footerInner = q(".cart__footer-inner");
+        if (!footerInner) return;
+
+        const discountForm = q(footerInner, ".custom-discount-form");
+        const checkoutButtons = q(footerInner, ":scope > .cart__input-buttons");
+        const anchorEl = discountForm || checkoutButtons;
+        if (!anchorEl) return;
+
+        syncPointsBlock(footerInner, anchorEl, "beforebegin", getCartPageSubtotal(), "cart");
+    }
 
     function updateLayout() {
-        const newSubTotal = getSubtotal()
-        if(subtotal === newSubTotal) return
-        subtotal = newSubTotal
-        // rest of login
-    }
-
-    function createLayout() {
-        // Insert locations
-        q('.quick-cart__footer-tax-note')
-        q('#shippingpopup')
+        console.log("update layout....")
+        updateFlyoutLayout();
+        updateCartPageLayout();
     }
 
     function mutationObserverFunction() {
-        const targetNode = q(".quick-cart__form");
-        const debouncedUpdate = debounce(updateLayout, 250);
-        return new MutationObserver(debouncedUpdate).observe(targetNode, { childList: true, subtree: false, attributes: true });
+        const debouncedUpdate = debounce(updateLayout, 100);
+        const targets = [q(".quick-cart__container"), q(".cart-section")].filter(Boolean);
+
+        targets.forEach((targetNode) => {
+            if (targetNode.dataset.abPointsObserved === "true") return;
+            targetNode.dataset.abPointsObserved = "true";
+            new MutationObserver(debouncedUpdate).observe(targetNode, {
+                childList: true,
+                subtree: true,
+            });
+        });
     }
 
     function init() {
         if (window[page_initials] === true) return;
         q("body").classList.add(page_initials, `${page_initials}--v${test_variation}`, `${page_initials}--version:${test_version}`);
         window[page_initials] = true;
-        console.table(TEST_CONFIG);
 
-        createLayout();
+        updateLayout();
         mutationObserverFunction();
     }
 
     function checkForItems() {
-        return !!(q(`body:not(.${page_initials}):not(.${page_initials}--v${test_variation})`) && q('.quick-cart__form'));
+        const isCartPage = window.location.pathname.includes("/cart");
+        const readyOnCart = !isCartPage || !!q(".cart-section");
+        return !!(q(`body:not(.${page_initials}):not(.${page_initials}--v${test_variation})`) && (q(".quick-cart__container") || q(".cart__footer-inner")) && readyOnCart);
     }
 
     try {
         await waitForElementAsync(checkForItems);
         init();
     } catch (error) {
-        console.warn(error);
         return false;
     }
 })();

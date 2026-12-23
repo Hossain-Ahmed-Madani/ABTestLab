@@ -1,4 +1,72 @@
-.BODY-WRAPPER-CLASS {
+.AB-CART-SHOW-ESTIMATED-POINTS {
+	.quick-cart__footer {
+		.custom-discount-form:has(+ .ab-estimated-points) {
+			margin-bottom: 0;
+		}
+
+		.ab-estimated-points--flyout {
+			padding: 12px 0 8px;
+			margin-bottom: 16px;
+			border-bottom: 1px solid #ccc;
+			font-family: var(--font-body, "DM Sans", sans-serif);
+			font-size: 14px;
+			line-height: 20px;
+			color: var(--color-text-popups-drawers, #393939);
+
+			&:first-child {
+				padding-top: 0;
+			}
+
+			.ab-estimated-points__text,
+			.ab-estimated-points__subtext {
+				margin: 0;
+				font-weight: 400;
+				white-space: normal;
+			}
+
+			.ab-estimated-points__value {
+				font-weight: 700;
+				color: var(--color-accent, #598900);
+			}
+
+			.ab-estimated-points__link {
+				color: var(--color-accent, #598900);
+				font-weight: 700;
+				text-decoration: underline;
+				text-underline-offset: 2px;
+			}
+		}
+	}
+
+	.cart__footer-inner {
+		.ab-estimated-points--cart {
+			padding: 6px 0 0;
+			font-family: var(--font-body, "DM Sans", sans-serif);
+			font-size: 13.32px;
+			line-height: 20px;
+			color: var(--color-text, #393939);
+
+			.ab-estimated-points__text,
+			.ab-estimated-points__subtext {
+				margin: 0;
+				font-weight: 400;
+				white-space: normal;
+			}
+
+			.ab-estimated-points__value {
+				font-weight: 400;
+				color: var(--color-text, #393939);
+			}
+
+			.ab-estimated-points__link {
+				color: var(--color-accent, #598900);
+				font-weight: 700;
+				text-decoration: underline;
+				text-underline-offset: 2px;
+			}
+		}
+	}
+
 	@media screen and (min-width: 768px) {
 		//
 	}
@@ -10,9 +78,4 @@
 	@media screen and (min-width: 1200px) {
 		//
 	}
-}
-
-
-.AB-CART-SHOW-ESTIMATED-POINTS {
-    //
 }

@@ -1,0 +1,54 @@
+.AB-CART-SHOW-ESTIMATED-POINTS .quick-cart__footer .custom-discount-form:has(+ .ab-estimated-points) {
+  margin-bottom: 0;
+}
+.AB-CART-SHOW-ESTIMATED-POINTS .quick-cart__footer .ab-estimated-points--flyout {
+  padding: 12px 0 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #ccc;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-popups-drawers, #393939);
+}
+.AB-CART-SHOW-ESTIMATED-POINTS .quick-cart__footer .ab-estimated-points--flyout:first-child {
+  padding-top: 0;
+}
+.AB-CART-SHOW-ESTIMATED-POINTS .quick-cart__footer .ab-estimated-points--flyout .ab-estimated-points__text,
+.AB-CART-SHOW-ESTIMATED-POINTS .quick-cart__footer .ab-estimated-points--flyout .ab-estimated-points__subtext {
+  margin: 0;
+  font-weight: 400;
+  white-space: normal;
+}
+.AB-CART-SHOW-ESTIMATED-POINTS .quick-cart__footer .ab-estimated-points--flyout .ab-estimated-points__value {
+  font-weight: 700;
+  color: var(--color-accent, #598900);
+}
+.AB-CART-SHOW-ESTIMATED-POINTS .quick-cart__footer .ab-estimated-points--flyout .ab-estimated-points__link {
+  color: var(--color-accent, #598900);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.AB-CART-SHOW-ESTIMATED-POINTS .cart__footer-inner .ab-estimated-points--cart {
+  padding: 6px 0 0;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: 13.32px;
+  line-height: 20px;
+  color: var(--color-text, #393939);
+}
+.AB-CART-SHOW-ESTIMATED-POINTS .cart__footer-inner .ab-estimated-points--cart .ab-estimated-points__text,
+.AB-CART-SHOW-ESTIMATED-POINTS .cart__footer-inner .ab-estimated-points--cart .ab-estimated-points__subtext {
+  margin: 0;
+  font-weight: 400;
+  white-space: normal;
+}
+.AB-CART-SHOW-ESTIMATED-POINTS .cart__footer-inner .ab-estimated-points--cart .ab-estimated-points__value {
+  font-weight: 400;
+  color: var(--color-text, #393939);
+}
+.AB-CART-SHOW-ESTIMATED-POINTS .cart__footer-inner .ab-estimated-points--cart .ab-estimated-points__link {
+  color: var(--color-accent, #598900);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
