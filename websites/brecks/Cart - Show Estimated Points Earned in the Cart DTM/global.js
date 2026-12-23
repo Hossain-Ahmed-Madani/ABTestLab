@@ -12,7 +12,7 @@
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
 
     GOALS = {
-        accountSignUp: { name: "Account Signups/Sign-in:", id: "111111" },
+        accountSignUp: { name: "Account Signups/Sign-in | JS", id: "1004132273" },
     };
 
     function triggerConvertGoal(name, id) {
