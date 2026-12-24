@@ -3,8 +3,8 @@
         client: "ROI Revolution",
         project: "Brecks.com",
         site_url: "https://www.brecks.com",
-        test_name: "Cart - Show Estimated Points Earned in the Cart [DTM]",
-        page_initials: "GLOBAL-CART-SHOW-ESTIMATED-POINTS",
+        test_name: "Global Tests",
+        page_initials: "GOAL-ACCOUNT-SIGNUP-SIGNIN",
         test_variation: 1,
         test_version: 0.0001,
     };
@@ -12,7 +12,7 @@
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
 
     GOALS = {
-        accountSignUp: { name: "Account Signups/Sign-in | JS", id: "1004132273" },
+        accountSignUp: { name: "Account Signups/Sign-in | JS", id: "1004132311" },
     };
 
     function triggerConvertGoal(name, id) {
@@ -70,7 +70,6 @@
 
     function init() {
         if (window[page_initials] === true) return;
-        q("body").classList.add(page_initials, `${page_initials}--v${test_variation}`, `${page_initials}--version:${test_version}`);
         window[page_initials] = true;
 
         const loggedIn = isLoggedIn();
