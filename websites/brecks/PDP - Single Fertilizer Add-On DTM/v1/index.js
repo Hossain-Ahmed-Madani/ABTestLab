@@ -80,10 +80,6 @@
         },
     };
 
-    const ANCHOR_SELECTOR = ".product__price-block.product__block.product__block--medium, .product__controls-group.product__variants-wrapper.product__block.product__block--medium";
-    const CTA_TEXT_SELECTOR = "#AddToCart #addcarttext, .sticky-atc-bar__button button[name='add'] span[data-add-to-cart-text]";
-    const CTA_BUTTON_SELECTOR = "#AddToCart, .sticky-atc-bar__button button[name='add']";
-
     async function waitForElementAsync(predicate, timeout = 20000, frequency = 150) {
         const startTime = Date.now();
 
@@ -137,44 +133,54 @@
         return "ontouchstart" in window || navigator.maxTouchPoints > 0 || navigator.msMaxTouchPoints > 0;
     }
 
-    /* ---------------------------------------------------------------------
-     * State
-     * ------------------------------------------------------------------- */
-    let IS_CHECKED = false;
-    let IS_BUSY = false; // add-on request in flight
-    let BYPASS = false; // our own re-click, let the theme handle it
-    let ADDED_IN_MEMORY = false; // fallback if sessionStorage is blocked
+    function setSessionStorageValue(key, value) {
+        sessionStorage.setItem(key, JSON.stringify(value));
+    }
 
-    // New key names on purpose: older versions of this test wrote AB_IS_ADDED / AB_IS_CHECKED
-    // and a stale AB_IS_ADDED=true could lock the box for real visitors.
-    const KEY_CHECKED = "AB_FERT_CHECKED";
-    const KEY_ADDED = "AB_FERT_ADDED";
+    function getSessionStorageValue(key, defaultValue = null) {
+        const value = sessionStorage.getItem(key);
 
-    function readStorage(key) {
+        if (value === null) return defaultValue;
+
         try {
-            return sessionStorage.getItem(key);
-        } catch (e) {
-            return null;
+            return JSON.parse(value);
+        } catch (error) {
+            return value;
         }
     }
 
-    function writeStorage(key, value) {
+    let IS_CHECKED = false;
+    let IS_BUSY = false;
+
+    // const storageKey = () => `AB_FERT_CHECKED_${window.location.pathname}`;
+    const storageKey = () => `AB_FERT_CHECKED`;
+
+    function getChecked() {
         try {
-            sessionStorage.setItem(key, value);
+            return sessionStorage.getItem(storageKey()) === "1";
+        } catch (e) {
+            return false;
+        }
+    }
+    function setChecked(val) {
+        try {
+            sessionStorage.setItem(storageKey(), val ? "1" : "0");
         } catch (e) {}
     }
 
-    function isAdded() {
-        return ADDED_IN_MEMORY || readStorage(KEY_ADDED) === "1";
+    // Out-of-stock = theme has disabled the main ATC button.
+    // Only the real `disabled` state is reliable: on variant switch the theme toggles `disabled`
+    // but leaves aria-disabled / aria-label stale from the initially loaded variant.
+    // Ignore the temporary disabled state while an add-to-cart request is in flight.
+    function isOutOfStock() {
+        const btn = q("#AddToCart");
+        if (!btn) return true;
+        if (IS_BUSY || btn.classList.contains("loading")) return false;
+        return btn.disabled;
     }
 
-    // Once plant food has been added, the box always loads unchecked for the rest of the session.
-    function getChecked() {
-        return !isAdded() && readStorage(KEY_CHECKED) === "1";
-    }
-
-    function setChecked(val) {
-        writeStorage(KEY_CHECKED, val ? "1" : "0");
+    function isFertilizerActive() {
+        return IS_CHECKED && !isOutOfStock();
     }
 
     function getFertilizerInfo() {
@@ -190,21 +196,6 @@
         }
     }
     
-    function getCategoryName() {
-        const { productCategory } = getFertilizerInfo();
-        if (productCategory !== "all") return productCategory;
-        const crumb = q(".breadcrumbs__list > .breadcrumbs__item:nth-child(3) .breadcrumbs__link");
-        return ((crumb && crumb.textContent) || "").trim() || "plants";
-    }
-
-    function getMainPrice() {
-        const el = q("button.selected [data-lion-price-for-product-id], .product__price-block.product__block.product__block--medium .product__price [data-lion-price-for-product-id]");
-        const text = el ? el.textContent : "";
-        const matches = text.match(/\$\s*[\d,]+(?:\.\d+)?/g);
-        if (matches) return parseFloat(matches[matches.length - 1].replace(/[^\d.]/g, ""));
-        return parseFloat((text.split(" ")[1] || text).replace(/[^\d.]/g, ""));
-    }
-
     async function addToCart(variantId, productId, quantity = 1, formType = "product") {
         const body = new URLSearchParams({
             form_type: formType,
@@ -213,7 +204,7 @@
             "updates[]": quantity,
             quantity: quantity,
             "properties[_restricted_states]": "AE AK GU HI ND PA PR VI",
-            "properties[_singleitemdetails]": "Ships Year-round",
+            "properties[_singleitemdetails]": " Ships Year-round",
             "product-id": productId,
             "section-id": "template--23455413895483__main",
             "attributes[__shopify_r]": "",
@@ -240,9 +231,12 @@
 
     function createLayout() {
         const { productCategory, plantFood, productPrice, bulletPoint2, bulletPoint3, productUrl, imageUrl } = getFertilizerInfo();
-        const exactCategory = getCategoryName();
+        const exactCategory = productCategory !== "all" ? productCategory : q(".breadcrumbs__list > .breadcrumbs__item:nth-child(3) .breadcrumbs__link").textContent.toLowerCase();
 
-        q(ANCHOR_SELECTOR).insertAdjacentHTML(
+        const STORAGE_IS_CHECKED = Boolean(getSessionStorageValue("AB_IS_CHECKED"));
+        const STORAGE_IS_ADDED = Boolean(getSessionStorageValue("AB_IS_ADDED"));
+
+        q(".product__price-block.product__block.product__block--medium, .product__controls-group.product__variants-wrapper.product__block.product__block--medium").insertAdjacentHTML(
             "afterend",
             /* HTML */ `
                 <div id="abSingleFertilizer" class="ab-single-fertilizer">
@@ -269,71 +263,67 @@
             `,
         );
 
+        // q("#ab_fertilizer").checked = STORAGE_IS_CHECKED && !STORAGE_IS_ADDED;
+        // IS_CHECKED = STORAGE_IS_CHECKED && !STORAGE_IS_ADDED;
+
         const saved = getChecked();
         q("#ab_fertilizer").checked = saved;
         IS_CHECKED = saved;
     }
 
     function updateAddToCartButtonLayout() {
-        const mainPrice = getMainPrice();
-        if (!Number.isFinite(mainPrice)) return; // price not readable yet, leave the CTA as is
+        const targetNode = q("#AddToCart");
+        const mainProductPriceText = q(
+            "button.selected [data-lion-price-for-product-id],  .product__price-block.product__block.product__block--medium .product__price [data-lion-price-for-product-id]",
+        ).textContent;
+        const sellingPrice = mainProductPriceText.split(" ")[1] || mainProductPriceText;
+        const formattedMainPrice = parseFloat(sellingPrice.replace("$", ""));
 
-        const { plantFood, productPrice } = getFertilizerInfo();
-        const quantity = parseInt((q(".product-form .quantity-input__input") || {}).value, 10) || 1;
-        const total = (mainPrice * quantity + +productPrice).toFixed(2);
-        const exactCategory = getCategoryName();
+        const { plantFood, productPrice, productCategory, productUrl } = getFertilizerInfo();
+        const total = (+formattedMainPrice * +q(".product-form .quantity-input__input").value + +productPrice).toFixed(2);
+        const exactCategory = productCategory !== "all" ? productCategory : q(".breadcrumbs__list > .breadcrumbs__item:nth-child(3) .breadcrumbs__link").textContent;
 
-        qq(".ab-short-info, .ab-sticky-fertilizer").forEach((item) => item.remove());
+        qq(".ab-short-info, .ab-sticky-fertilizer")?.forEach((item) => item.remove());
 
-        if (!IS_CHECKED) {
-            qq(CTA_TEXT_SELECTOR).forEach((item) => {
-                item.innerText = "Add to Cart";
+        const outOfStock = isOutOfStock();
+        const block = q("#abSingleFertilizer");
+        if (block) block.style.display = outOfStock ? "none" : "";
+
+        const atcTextEls = qq("#AddToCart #addcarttext, .sticky-atc-bar__button button[name='add'] span[data-add-to-cart-text]");
+
+        if (outOfStock) {
+            // Leave the theme's own "Sold out" / "Unavailable" text alone; only undo our "Add to Cart | $X" text
+            const btn = q("#AddToCart");
+            const soldOutText = (btn && btn.dataset.langSoldOut) || "Sold out";
+            atcTextEls.forEach((item) => {
+                if (item.innerText.includes("|")) item.innerText = soldOutText;
+            });
+            return;
+        }
+
+        if (!isFertilizerActive()) {
+            atcTextEls.forEach((item) => {
+                item.innerText = (q("#AddToCart") && q("#AddToCart").dataset.langAvailable) || "Add to Cart";
             });
         } else {
-            qq(CTA_TEXT_SELECTOR).forEach((item) => {
+            qq("#AddToCart #addcarttext, .sticky-atc-bar__button button[name='add'] span[data-add-to-cart-text]").forEach((item) => {
                 item.innerText = `Add to Cart | $${total}`;
             });
 
-            const controls = q(".product-form[data-has-quantity-selector] .product-form__controls-group");
-            if (controls) {
-                controls.insertAdjacentHTML(
-                    "afterend",
-                    `<span class="ab-short-info">Adds both items to your cart. Uncheck the box above to add only your ${exactCategory.toLowerCase()}.</span> `,
-                );
-            }
+            q(".product-form[data-has-quantity-selector] .product-form__controls-group").insertAdjacentHTML(
+                "afterend",
+                `<span class="ab-short-info">Adds both items to your cart. Uncheck the box above to add only your ${exactCategory.toLowerCase()}.</span> `,
+            );
 
-            const stickyPrice = q(".sticky-atc-bar__price");
-            if (stickyPrice) {
-                stickyPrice.insertAdjacentHTML(
-                    "beforeend",
-                    /* HTML */ `
-                        <div class="ab-sticky-fertilizer">
-                            <span class="ab-sticky-fertilizer-plus">+</span> <a class="ab-sticky-fertilizer-link" href="#abSingleFertilizer">${plantFood} ($${productPrice})</a>
-                        </div>
-                    `,
-                );
-            }
+            q(".sticky-atc-bar__price").insertAdjacentHTML(
+                "beforeend",
+                /* HTML */ `
+                    <div class="ab-sticky-fertilizer">
+                        <span class="ab-sticky-fertilizer-plus">+</span> <a class="ab-sticky-fertilizer-link" href="#abSingleFertilizer">${plantFood} ($${productPrice})</a>
+                    </div>
+                `,
+            );
         }
-    }
-
-    // Re-read the saved state and repaint (used for bfcache restores)
-    function syncFromStorage() {
-        const saved = getChecked();
-        const checkbox = q("#ab_fertilizer");
-        if (checkbox) checkbox.checked = saved;
-        IS_CHECKED = saved;
-        updateAddToCartButtonLayout();
-    }
-
-    // Called after the add-on was successfully added to the cart
-    function resetAfterAdd() {
-        ADDED_IN_MEMORY = true;
-        writeStorage(KEY_ADDED, "1");
-        setChecked(false);
-        IS_CHECKED = false;
-        const checkbox = q("#ab_fertilizer");
-        if (checkbox) checkbox.checked = false;
-        updateAddToCartButtonLayout();
     }
 
     function handleFertilizerCheck() {
@@ -345,56 +335,61 @@
     }
 
     function handleProductQuantity() {
-        const input = q(".product-form .quantity-input__input");
-        if (!input) return;
-        ["change", "input"].forEach((evt) => input.addEventListener(evt, () => updateAddToCartButtonLayout()));
+        q(".product-form .quantity-input__input").addEventListener("change", (e) => {
+            updateAddToCartButtonLayout();
+        });
     }
 
     function handleProductVariantSwitch() {
-        // theme updates the selected variant / price right after the click, so wait a beat
-        const refresh = debounce(updateAddToCartButtonLayout, 200);
-        q(".dynamic-variant-input-wrap")?.addEventListener("click", refresh);
+        q(".dynamic-variant-input-wrap")?.addEventListener("click", (e) => {
+            // theme may update stock state asynchronously; the observer below also catches it
+            setTimeout(updateAddToCartButtonLayout, 100);
+        });
+    }
+
+    // Re-sync whenever the theme changes the ATC button's availability (variant switch, etc.)
+    function observeStockChanges() {
+        const btn = q("#AddToCart");
+        if (!btn) return;
+        const sync = debounce(() => {
+            if (!IS_BUSY) updateAddToCartButtonLayout();
+        }, 50);
+        new MutationObserver(sync).observe(btn, {
+            attributes: true,
+            attributeFilter: ["disabled", "class"],
+        });
     }
 
     function handleAddToCartWithFertilizer() {
-        qq(CTA_BUTTON_SELECTOR).forEach((btn) => {
+        const buttonList = qq("#AddToCart, .sticky-atc-bar__button button[name='add']");
+        buttonList.forEach((btn) => {
             btn.addEventListener(
                 "click",
                 async (e) => {
-                    if (BYPASS || !IS_CHECKED) return; // let the theme handle it
-
+                    if (!isFertilizerActive() || IS_BUSY) return; // second pass / out of stock: let the theme handle it
+                    btn.classList.add("loading");
                     e.preventDefault();
                     e.stopImmediatePropagation();
-                    if (IS_BUSY) return; // ignore double clicks while the add-on request is in flight
                     IS_BUSY = true;
-                    btn.classList.add("loading");
-
                     let added = false;
+
                     try {
                         const { variantId, productId } = getFertilizerInfo();
-                        await addToCart(variantId, productId, 1, "product");
+                        await addToCart(variantId, productId, 1, "product"); // your working function (A/B product)
                         added = true;
                     } catch (err) {
-                        // add-on failed: still add the main product below
+                        //
                     } finally {
                         if (added) {
-                            resetAfterAdd();
-                            try {
-                                // GOAL ->  Fertilizer Add-ons | Adds fertilizer product | js
-                                window._conv_q = window._conv_q || [];
-                                window._conv_q.push(["triggerConversion", "1004129715"]);
-                            } catch (err) {}
+                            q("#ab_fertilizer").checked = false;
+                            q("#ab_fertilizer").dispatchEvent(new Event("change", { bubbles: true }));
+                            // conversion trigger here
+                            // GOAL ->  Fertilizer Add-ons | Adds fertilizer product | js
+                            window._conv_q = window._conv_q || [];
+                            window._conv_q.push(["triggerConversion", "1004129715"]);
                         }
                         IS_BUSY = false;
-                        btn.classList.remove("loading");
-
-                        // second pass: theme adds the main product and refreshes the side cart
-                        BYPASS = true;
-                        try {
-                            btn.click();
-                        } finally {
-                            BYPASS = false;
-                        }
+                        btn.click();
                     }
                 },
                 true,
@@ -407,18 +402,20 @@
         q("body").classList.add(page_initials, `${page_initials}--v${test_variation}`, `${page_initials}--version:${test_version}`);
         window[page_initials] = true;
 
-        const sku = q(".product__sku-block.product__block.product__block--medium");
-        if (sku) q(ANCHOR_SELECTOR).insertAdjacentElement("beforebegin", sku);
         createLayout();
         updateAddToCartButtonLayout();
         handleFertilizerCheck();
         handleProductQuantity();
         handleProductVariantSwitch();
         handleAddToCartWithFertilizer();
+        observeStockChanges();
 
         window.addEventListener("pageshow", (e) => {
             if (!e.persisted) return;
-            syncFromStorage();
+            const saved = getChecked();
+            q("#ab_fertilizer").checked = saved;
+            IS_CHECKED = saved;
+            updateAddToCartButtonLayout();
         });
     }
 
@@ -426,7 +423,7 @@
         return !!(
             q(`body:not(.${page_initials}):not(.${page_initials}--v${test_variation})`) &&
             q('meta[property="og:price:amount"]') &&
-            q(ANCHOR_SELECTOR) &&
+            q(" .product__price-block.product__block.product__block--medium,   .product__controls-group.product__variants-wrapper.product__block.product__block--medium") &&
             q("#AddToCart") &&
             q(".sticky-atc-bar__price")
         );
