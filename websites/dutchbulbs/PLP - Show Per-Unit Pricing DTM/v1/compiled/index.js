@@ -2,7 +2,7 @@
     const TEST_CONFIG = {
         page_initials: "AB-PLP-SHOW-PER-UNIT-PRICING",
         test_variation: 1,
-        test_version: 0.0004,
+        test_version: 0.0005,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
@@ -67,7 +67,9 @@
         "lilies": "bulb",
         "roselil": "bulb",
         "hardy glad": "bulb",
+        "bergenia fire and ice": "root",
         "bergenia": "bulb",
+        "bishop.s hat purple pixie": "root",
         "bishop.s hat": "bulb",
         "charming trio": "bulb",
         "columbine": "bulb",
@@ -202,6 +204,7 @@
     }
 
     function unitFromCategory(type, name) {
+        if (/fertilizer|tools/i.test(type || "") || /\bglasses\b/i.test(name || "")) return null;
         for (const text of [type, name]) {
             const match = text && UNIT_MATCHERS.find(([pattern]) => pattern.test(text));
             if (match) return match[1];
@@ -234,16 +237,20 @@
             priceWraps.forEach((priceWrap) => {
                 if (q(priceWrap, `.${LABEL_CLASS}`)) return;
 
-                // First two direct spans: "5 for " and "$28.50"
-                const [qtySpan, priceSpan] = [...priceWrap.children].filter((el) => el.tagName === "SPAN");
-                const br = q(priceWrap, "br");
-                if (!qtySpan || !priceSpan || !br) return;
+                // Direct non-hidden spans: e.g. "5 for " and "$28.50" (or <span class="sale"><span>$50.80</span></span>)
+                const spans = [...priceWrap.children].filter(
+                    (el) => el.tagName === "SPAN" && !el.classList.contains("visually-hidden")
+                );
+                const [qtySpan, priceContainer] = spans;
+                const priceSpan = priceContainer ? q(priceContainer, "span") || priceContainer : null;
+                const br = [...priceWrap.children].find((el) => el.tagName === "BR");
+                if (!qtySpan || !priceSpan || !br || /-/.test(priceSpan.textContent)) return;
 
                 const qtyMatch = qtySpan.textContent.match(/(\d[\d,]*)/);
                 const quantity = qtyMatch ? parseInt(qtyMatch[1].replace(/,/g, ""), 10) : NaN;
                 const price = parseFloat(priceSpan.textContent.replace(/[^0-9.]/g, ""));
 
-                if (!quantity || !price || isNaN(quantity) || isNaN(price)) return;
+                if (!quantity || quantity <= 1 || !price || isNaN(quantity) || isNaN(price)) return;
 
                 const perUnitPrice = formatPrice(price / quantity);
                 if (!perUnitPrice) return;
