@@ -237,18 +237,43 @@ analytics.subscribe("login", (event) => {
 });
 
 // ============================================================
-// Shopify Standard Event: checkout_completed
-// GA4 Event: select_promotion
+// Shopify Standard Event: input_changed
+// GA4 Event: null
+// Objective : to check input input checkout for email signup
 // ============================================================
 
-analytics.subscribe("checkout_completed", (event) => {
-    const checkout = event.data.checkout;
+analytics.subscribe("input_changed", async (event) => {
+    if (event.data?.element?.id !== "contact_marketing_opt_in") return;
+    await browser.localStorage.setItem("bl_optin_touched", "1");
+});
+
+
+// ============================================================
+// Shopify Standard Event: checkout_completed
+// GA4 Event: select_promotion + email_signup
+// ============================================================
+
+// email_signup
+async function pushEmailSignUp(checkout) {
+    const touched = await browser.localStorage.getItem("bl_optin_touched");
+    await browser.localStorage.removeItem("bl_optin_touched");
+    if (!touched) return;
+    if (checkout?.buyerAcceptsEmailMarketing !== true) return;
+
+    window.dataLayer.push({
+        event: "email_signup",
+    });
+
+}
+
+// select_promotion
+function pushSelectPromotion(checkout) {
 
     if (checkout.discountApplications.length === 0) return;
 
     const discount = checkout.discountApplications[0];
 
-    const items = event.data?.checkout?.lineItems?.map((item) => {
+    const items = checkout?.lineItems?.map((item) => {
         return {
             item_id: item.variant.product.id,
             item_name: item.variant.product.title,
@@ -268,5 +293,39 @@ analytics.subscribe("checkout_completed", (event) => {
             promotion_name: discount.title,
             items: items,
         },
+    });
+}
+
+
+// checkout_completed -> select_promotion + email_signup
+analytics.subscribe("checkout_completed", (event) => {
+    const checkout = event.data.checkout;
+    pushEmailSignUp(checkout);
+    pushSelectPromotion(checkout);
+});
+
+
+// ============================================================
+// Shopify Standard Event: null
+// Shopify Custom Event: fitting_booked
+// GA4 Event: fitting_booked
+// ============================================================
+
+analytics.subscribe("fitting_booked", (event) => {
+    window.dataLayer.push({
+        event: "fitting_booked",
+    });
+});
+
+
+// ============================================================
+// Shopify Standard Event: null
+// Shopify Custom Event: email_signup
+// GA4 Event: email_signup
+// ============================================================
+
+analytics.subscribe("email_signup", (event) => {
+    window.dataLayer.push({
+        event: "email_signup",
     });
 });
