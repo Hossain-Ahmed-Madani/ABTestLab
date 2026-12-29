@@ -1,6 +1,6 @@
 
 // ============================================================
-// Google Tag Manager, code version: 0.0002
+// Google Tag Manager, code version: 0.0003
 // ============================================================
 
 // Define dataLayer and the gtag function.
@@ -239,7 +239,7 @@ analytics.subscribe("login", (event) => {
 // ============================================================
 // Shopify Standard Event: input_changed
 // GA4 Event: null
-// Objective : to check input input checkout for email signup
+// Objective : to check email signup input in checkout page 
 // ============================================================
 
 analytics.subscribe("input_changed", async (event) => {

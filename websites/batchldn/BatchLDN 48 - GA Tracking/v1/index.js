@@ -273,3 +273,11 @@ analytics.subscribe("email_signup", (event) => {
         event: "email_signup",
     });
 });
+
+
+
+/* 
+    Push the custom-pixel.js  -> add consoles  for select_promotion + email_signup
+    Provide shopify dev the booking-and-signup-event.js
+
+*/
