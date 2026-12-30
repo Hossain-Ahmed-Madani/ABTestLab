@@ -141,6 +141,14 @@
             if (existing.dataset.points === String(points) && existing.dataset.loggedIn === String(loggedIn)) {
                 return;
             }
+
+            const valueEl = q(existing, `.${BLOCK_CLASS}__value`);
+            if (existing.dataset.loggedIn === String(loggedIn) && valueEl) {
+                valueEl.textContent = String(points);
+                existing.dataset.points = String(points);
+                return;
+            }
+
             existing.remove();
         }
 
@@ -177,13 +185,23 @@
     }
 
     function mutationObserverFunction() {
-        const debouncedUpdate = debounce(updateLayout, 100);
+        let isUpdating = false;
+
+        const handleMutation = () => {
+            if (isUpdating) return;
+            isUpdating = true;
+            try {
+                updateLayout();
+            } finally {
+                isUpdating = false;
+            }
+        };
         const targets = [q(".quick-cart__container"), q(".cart-section")].filter(Boolean);
 
         targets.forEach((targetNode) => {
             if (targetNode.dataset.abPointsObserved === "true") return;
             targetNode.dataset.abPointsObserved = "true";
-            new MutationObserver(debouncedUpdate).observe(targetNode, {
+            new MutationObserver(handleMutation).observe(targetNode, {
                 childList: true,
                 subtree: true,
             });

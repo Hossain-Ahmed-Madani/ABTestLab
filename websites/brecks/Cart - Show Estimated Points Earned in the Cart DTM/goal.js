@@ -6,7 +6,7 @@
         test_name: "Global Tests",
         page_initials: "GOAL-ACCOUNT-SIGNUP-SIGNIN",
         test_variation: 1,
-        test_version: 0.0001,
+        test_version: 0.0002,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
@@ -16,6 +16,7 @@
     };
 
     function triggerConvertGoal(name, id) {
+        console.log("GOAL", name, id);
         window._conv_q = window._conv_q || [];
         _conv_q.push(["triggerConversion", id]);
     }
@@ -57,28 +58,16 @@
         return o ? [...s.querySelectorAll(o)] : [...document.querySelectorAll(s)];
     }
 
-    function isLoggedIn() {
-        const accountLabel = q(".header__icon-with-label-touch--account .header__icon-with-label-touch-label");
-        if (accountLabel) {
-            const labelText = accountLabel.textContent.trim().toLowerCase();
-            if (labelText === "account") return true;
-            if (labelText === "log in") return false;
-        }
-
-        return Boolean(window.ShopifyAnalytics?.meta?.page?.customerId || window.__st?.cid);
-    }
-
     function init() {
         if (window[page_initials] === true) return;
         window[page_initials] = true;
-
-        const loggedIn = isLoggedIn();
         const { accountSignUp } = GOALS;
-        if (loggedIn) track(accountSignUp);
+        track(accountSignUp);
     }
 
     try {
-        await waitForElementAsync(() => document.readyState !== "loading");
+        const selector = ".header__icon-with-label-touch--account .header__icon-with-label-touch-label";
+        await waitForElementAsync(() => q(selector) && q(selector).textContent?.trim().toLowerCase() === "account");
         init();
     } catch (error) {
         return false;

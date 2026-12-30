@@ -12,7 +12,7 @@
 .AB-CART-SHOW-ESTIMATED-POINTS
   .quick-cart__footer
   .ab-estimated-points--flyout {
-  padding: 12px 0 8px;
+  padding: 9px 0 9px;
   margin-bottom: 16px;
   border-bottom: 1px solid #ccc;
   font-family: var(--font-body, "DM Sans", sans-serif);
@@ -151,18 +151,6 @@
     return o ? [...s.querySelectorAll(o)] : [...document.querySelectorAll(s)];
   }
 
-  function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-      const later = () => {
-        clearTimeout(timeout);
-        func(...args);
-      };
-      clearTimeout(timeout);
-      timeout = setTimeout(later, wait);
-    };
-  }
-
   function isLoggedIn() {
     const accountLabel = q(
       ".header__icon-with-label-touch--account .header__icon-with-label-touch-label",
@@ -272,6 +260,14 @@
       ) {
         return;
       }
+
+      const valueEl = q(existing, `.${BLOCK_CLASS}__value`);
+      if (existing.dataset.loggedIn === String(loggedIn) && valueEl) {
+        valueEl.textContent = String(points);
+        existing.dataset.points = String(points);
+        return;
+      }
+
       existing.remove();
     }
 
@@ -312,13 +308,22 @@
   }
 
   function updateLayout() {
-    console.log("update layout....");
     updateFlyoutLayout();
     updateCartPageLayout();
   }
 
   function mutationObserverFunction() {
-    const debouncedUpdate = debounce(updateLayout, 100);
+    let isUpdating = false;
+
+    const handleMutation = () => {
+      if (isUpdating) return;
+      isUpdating = true;
+      try {
+        updateLayout();
+      } finally {
+        isUpdating = false;
+      }
+    };
     const targets = [q(".quick-cart__container"), q(".cart-section")].filter(
       Boolean,
     );
@@ -326,7 +331,7 @@
     targets.forEach((targetNode) => {
       if (targetNode.dataset.abPointsObserved === "true") return;
       targetNode.dataset.abPointsObserved = "true";
-      new MutationObserver(debouncedUpdate).observe(targetNode, {
+      new MutationObserver(handleMutation).observe(targetNode, {
         childList: true,
         subtree: true,
       });
@@ -341,7 +346,6 @@
       `${page_initials}--version:${test_version}`,
     );
     window[page_initials] = true;
-
     updateLayout();
     mutationObserverFunction();
   }
