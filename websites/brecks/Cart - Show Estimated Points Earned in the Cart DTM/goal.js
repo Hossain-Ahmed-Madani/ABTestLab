@@ -72,4 +72,4 @@
     } catch (error) {
         return false;
     }
-})();
+})()
