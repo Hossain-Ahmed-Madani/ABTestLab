@@ -1,6 +1,6 @@
 
 // ============================================================
-// Google Tag Manager, code version: 0.0003
+// Google Tag Manager, code version: 0.0004
 // ============================================================
 
 // Define dataLayer and the gtag function.
@@ -262,6 +262,8 @@ async function pushEmailSignUp(checkout) {
 
     window.dataLayer.push({
         event: "email_signup",
+        url: "https://batchldn.com/checkouts",
+        form_id: "checkout-one-page-form",
     });
 
 }
@@ -314,6 +316,7 @@ analytics.subscribe("checkout_completed", (event) => {
 analytics.subscribe("fitting_booked", (event) => {
     window.dataLayer.push({
         event: "fitting_booked",
+        url: event.context.document.location.href,
     });
 });
 
@@ -327,5 +330,7 @@ analytics.subscribe("fitting_booked", (event) => {
 analytics.subscribe("email_signup", (event) => {
     window.dataLayer.push({
         event: "email_signup",
+        url: event.context.document.location.href,
+        form_id: event.customData.formId,
     });
 });

@@ -206,6 +206,7 @@ async function pushEmailSignUp(checkout) {
 
     window.dataLayer.push({
         event: "email_signup",
+        url : "https://batchldn.com/checkouts"
     });
 
 }
@@ -281,3 +282,138 @@ analytics.subscribe("email_signup", (event) => {
     Provide shopify dev the booking-and-signup-event.js
 
 */
+
+const emailSingUpEventData = {
+    "name": "email_signup",
+    "customData": {
+        "formId": "Footer",
+        "url": "https://batchldn.com/products/mens-petrol-cotton-suit"
+    },
+    "type": "custom",
+    "timestamp": "2026-12-30T10:58:14.752Z",
+    "context": {
+        "document": {
+            "location": {
+                "href": "https://batchldn.com/products/mens-petrol-cotton-suit",
+                "hash": "",
+                "host": "batchldn.com",
+                "hostname": "batchldn.com",
+                "origin": "https://batchldn.com",
+                "pathname": "/products/mens-petrol-cotton-suit",
+                "port": "",
+                "protocol": "https:",
+                "search": ""
+            },
+            "referrer": "https://batchldn.com/",
+            "characterSet": "UTF-8",
+            "title": "Petrol Cotton Suit, Made-to-Order | Batch London"
+        },
+        "navigator": {
+            "language": "en-US",
+            "cookieEnabled": true,
+            "languages": [
+                "en-US",
+                "en"
+            ],
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+        },
+        "window": {
+            "innerHeight": 1262,
+            "innerWidth": 1138,
+            "outerHeight": 1447,
+            "outerWidth": 1734,
+            "pageXOffset": 0,
+            "pageYOffset": 8611,
+            "location": {
+                "href": "https://batchldn.com/products/mens-petrol-cotton-suit",
+                "hash": "",
+                "host": "batchldn.com",
+                "hostname": "batchldn.com",
+                "origin": "https://batchldn.com",
+                "pathname": "/products/mens-petrol-cotton-suit",
+                "port": "",
+                "protocol": "https:",
+                "search": ""
+            },
+            "origin": "https://batchldn.com",
+            "screen": {
+                "height": 1440,
+                "width": 3440
+            },
+            "screenX": 1913,
+            "screenY": 0,
+            "scrollX": 0,
+            "scrollY": 8611
+        }
+    },
+    "id": "c8376db5-adbc-4bf0-bf98-a6894682bb73",
+    "seq": 1,
+    "clientId": "a32f8620-56ec-4d18-8e51-b5b5db0dea6d"
+}
+
+const fittingBookedEventData = {
+    "name": "fitting_booked",
+    "customData": {
+        "url": "https://batchldn.com/products/mens-petrol-cotton-suit"
+    },
+    "type": "custom",
+    "timestamp": "2026-12-30T10:46:47.739Z",
+    "context": {
+        "document": {
+            "location": {
+                "href": "https://batchldn.com/products/mens-petrol-cotton-suit",
+                "hash": "",
+                "host": "batchldn.com",
+                "hostname": "batchldn.com",
+                "origin": "https://batchldn.com",
+                "pathname": "/products/mens-petrol-cotton-suit",
+                "port": "",
+                "protocol": "https:",
+                "search": ""
+            },
+            "referrer": "https://batchldn.com/",
+            "characterSet": "UTF-8",
+            "title": "Petrol Cotton Suit, Made-to-Order | Batch London"
+        },
+        "navigator": {
+            "language": "en-US",
+            "cookieEnabled": true,
+            "languages": [
+                "en-US",
+                "en"
+            ],
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+        },
+        "window": {
+            "innerHeight": 1255,
+            "innerWidth": 1138,
+            "outerHeight": 1440,
+            "outerWidth": 1734,
+            "pageXOffset": 0,
+            "pageYOffset": 0,
+            "location": {
+                "href": "https://batchldn.com/products/mens-petrol-cotton-suit",
+                "hash": "",
+                "host": "batchldn.com",
+                "hostname": "batchldn.com",
+                "origin": "https://batchldn.com",
+                "pathname": "/products/mens-petrol-cotton-suit",
+                "port": "",
+                "protocol": "https:",
+                "search": ""
+            },
+            "origin": "https://batchldn.com",
+            "screen": {
+                "height": 1440,
+                "width": 3440
+            },
+            "screenX": 1920,
+            "screenY": 0,
+            "scrollX": 0,
+            "scrollY": 0
+        }
+    },
+    "id": "285aa8fb-8c33-4539-bb8e-0217ed8807ab",
+    "seq": 1,
+    "clientId": "a32f8620-56ec-4d18-8e51-b5b5db0dea6d"
+}

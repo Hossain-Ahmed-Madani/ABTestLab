@@ -48,7 +48,9 @@
         initAppointedd();
     } else {
         window.addEventListener("appointedd-booking-tools-sdk-v1", function (event) {
-            if (event.detail && event.detail.type === "sdk.ready") initAppointedd();
+            if (event.detail && event.detail.type === "sdk.ready") {
+                initAppointedd();
+            }
         });
     }
 })();
