@@ -1,4 +1,4 @@
-(async () => {
+(() => {
     const TEST_CONFIG = {
         client: "ROI Revolution",
         project: "Brecks.com",
@@ -6,7 +6,7 @@
         test_name: "Global Tests",
         page_initials: "GOAL-ACCOUNT-SIGNUP-SIGNIN",
         test_variation: 1,
-        test_version: 0.0002,
+        test_version: 0.0003,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
@@ -16,7 +16,6 @@
     };
 
     function triggerConvertGoal(name, id) {
-        console.log("GOAL", name, id);
         window._conv_q = window._conv_q || [];
         _conv_q.push(["triggerConversion", id]);
     }
@@ -65,11 +64,9 @@
         track(accountSignUp);
     }
 
-    try {
-        const selector = ".header__icon-with-label-touch--account .header__icon-with-label-touch-label";
-        await waitForElementAsync(() => q(selector) && q(selector).textContent?.trim().toLowerCase() === "account");
-        init();
-    } catch (error) {
-        return false;
-    }
+    const selector = ".header__icon-with-label-touch--account .header__icon-with-label-touch-label";
+    const checkCondition = () => q(selector)?.textContent?.trim().toLowerCase() === "account";
+    waitForElementAsync(checkCondition).then(init).catch(() => {});
+
+    return false;
 })()
